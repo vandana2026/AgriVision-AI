@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AgriVision AI | Farmer Profile</title>
+
+<link rel="stylesheet" href="css/profile.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+</head>
+
+<body>
+
+<div class="profile-page">
+
+<header class="profile-header">
+
+<div class="header-left">
+
+<h1>
+
+<i class="fa-solid fa-user-gear"></i>
+
+Farmer Profile
+
+</h1>
+
+<p>
+
+Manage your personal information, farm details, preferences and AgriVision AI account settings.
+
+</p>
+
+</div>
+
+<a href="dashboard.html" class="back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back to Dashboard
+
+</a>
+
+</header>
+
+<div class="profile-layout">
+
+<aside class="profile-sidebar">
+
+<div class="profile-card">
+
+<div class="profile-image-box">
+
+<img
+
+src="images/profile.png"
+
+alt="Farmer Profile"
+
+id="profilePreview">
+
+<label
+
+for="profileImage"
+
+class="camera-btn">
+
+<i class="fa-solid fa-camera"></i>
+
+</label>
+
+<input
+
+type="file"
+
+id="profileImage"
+
+accept="image/*"
+
+hidden>
+
+</div>
+
+<h2 id="profileName">
+
+Farmer Name
+
+</h2>
+
+<p id="profileRole">
+
+Smart Agriculture User
+
+</p>
+
+<div class="profile-badges">
+
+<span>
+
+<i class="fa-solid fa-award"></i>
+
+Verified
+
+</span>
+
+<span>
+
+<i class="fa-solid fa-seedling"></i>
+
+Premium
+
+</span>
+
+</div>
+
+<div class="profile-progress">
+
+<div class="progress-title">
+
+<span>
+
+Profile Completion
+
+</span>
+
+<strong id="profilePercent">
+
+85%
+
+</strong>
+
+</div>
+
+<div class="progress-bar">
+
+<div
+
+class="progress-fill"
+
+style="width:85%;">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="menu-card">
+
+<h3>
+
+Quick Navigation
+
+</h3>
+
+<button class="menu-btn active">
+
+<i class="fa-solid fa-user"></i>
+
+Personal Info
+
+</button>
+
+<button class="menu-btn">
+
+<i class="fa-solid fa-tractor"></i>
+
+Farm Details
+
+</button>
+
+<button class="menu-btn">
+
+<i class="fa-solid fa-wheat-awn"></i>
+
+Crop Preferences
+
+</button>
+
+<button class="menu-btn">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Statistics
+
+</button>
+
+<button class="menu-btn">
+
+<i class="fa-solid fa-gear"></i>
+
+Account Settings
+
+</button>
+
+</div>
+
+</aside>
+
+<main class="profile-content">
+    <section class="content-card">
+
+<div class="card-header">
+
+<h2>
+
+<i class="fa-solid fa-id-card"></i>
+
+Personal Information
+
+</h2>
+
+<p>
+
+Update your basic profile details.
+
+</p>
+
+</div>
+
+<form id="profileForm">
+
+<div class="form-grid">
+
+<div class="input-group">
+
+<label>
+
+Full Name
+
+</label>
+
+<input
+
+type="text"
+
+id="fullName"
+
+placeholder="Enter your full name"
+
+value="Farmer Name">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Email Address
+
+</label>
+
+<input
+
+type="email"
+
+id="email"
+
+placeholder="Enter email"
+
+value="farmer@email.com">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Mobile Number
+
+</label>
+
+<input
+
+type="tel"
+
+id="mobile"
+
+placeholder="+91 XXXXXXXXXX"
+
+value="+91 9876543210">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Date of Birth
+
+</label>
+
+<input
+
+type="date"
+
+id="dob">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Gender
+
+</label>
+
+<select id="gender">
+
+<option>Male</option>
+
+<option>Female</option>
+
+<option>Other</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Experience
+
+</label>
+
+<select id="experience">
+
+<option>0 - 2 Years</option>
+
+<option>3 - 5 Years</option>
+
+<option>6 - 10 Years</option>
+
+<option>10+ Years</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+State
+
+</label>
+
+<select id="state">
+
+<option>Madhya Pradesh</option>
+
+<option>Uttar Pradesh</option>
+
+<option>Maharashtra</option>
+
+<option>Punjab</option>
+
+<option>Rajasthan</option>
+
+<option>Gujarat</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+District
+
+</label>
+
+<input
+
+type="text"
+
+id="district"
+
+placeholder="District Name">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Village
+
+</label>
+
+<input
+
+type="text"
+
+id="village"
+
+placeholder="Village Name">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Pincode
+
+</label>
+
+<input
+
+type="number"
+
+id="pincode"
+
+placeholder="Pincode">
+
+</div>
+
+</div>
+
+</form>
+
+</section>
+
+<section class="content-card">
+
+<div class="card-header">
+
+<h2>
+
+<i class="fa-solid fa-tractor"></i>
+
+Farm Information
+
+</h2>
+
+<p>
+
+Manage your agricultural land information.
+
+</p>
+
+</div>
+
+<div class="form-grid">
+
+<div class="input-group">
+
+<label>
+
+Farm Size
+
+</label>
+
+<input
+
+type="text"
+
+id="farmSize"
+
+placeholder="Example : 5 Acres">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Soil Type
+
+</label>
+
+<select id="soilType">
+
+<option>Black Soil</option>
+
+<option>Red Soil</option>
+
+<option>Clay Soil</option>
+
+<option>Sandy Soil</option>
+
+<option>Loamy Soil</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Primary Crop
+
+</label>
+
+<select id="primaryCrop">
+
+<option>Rice</option>
+
+<option>Wheat</option>
+
+<option>Maize</option>
+
+<option>Cotton</option>
+
+<option>Soybean</option>
+
+<option>Sugarcane</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Irrigation Method
+
+</label>
+
+<select id="irrigationMethod">
+
+<option>Drip Irrigation</option>
+
+<option>Sprinkler</option>
+
+<option>Flood Irrigation</option>
+
+<option>Manual</option>
+
+</select>
+
+</div>
+
+</div>
+
+</section>
+<section class="content-card">
+
+<div class="card-header">
+
+<h2>
+
+<i class="fa-solid fa-leaf"></i>
+
+Crop Preferences
+
+</h2>
+
+<p>
+
+Select your preferred crops and farming interests.
+
+</p>
+
+</div>
+
+<div class="checkbox-grid">
+
+<label class="crop-option">
+
+<input type="checkbox" checked>
+
+<span>🌾 Wheat</span>
+
+</label>
+
+<label class="crop-option">
+
+<input type="checkbox">
+
+<span>🌱 Rice</span>
+
+</label>
+
+<label class="crop-option">
+
+<input type="checkbox">
+
+<span>🌽 Maize</span>
+
+</label>
+
+<label class="crop-option">
+
+<input type="checkbox">
+
+<span>🫘 Soybean</span>
+
+</label>
+
+<label class="crop-option">
+
+<input type="checkbox">
+
+<span>🥔 Potato</span>
+
+</label>
+
+<label class="crop-option">
+
+<input type="checkbox">
+
+<span>🍅 Tomato</span>
+
+</label>
+
+<label class="crop-option">
+
+<input type="checkbox">
+
+<span>🧅 Onion</span>
+
+</label>
+
+<label class="crop-option">
+
+<input type="checkbox">
+
+<span>🥜 Groundnut</span>
+
+</label>
+
+</div>
+
+<div class="form-grid">
+
+<div class="input-group">
+
+<label>
+
+Preferred Language
+
+</label>
+
+<select id="language">
+
+<option>English</option>
+
+<option selected>Hindi</option>
+
+<option>Marathi</option>
+
+<option>Gujarati</option>
+
+<option>Punjabi</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Default Weather Location
+
+</label>
+
+<input
+
+type="text"
+
+id="weatherLocation"
+
+placeholder="Enter City">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Notification Preference
+
+</label>
+
+<select id="notification">
+
+<option selected>All Notifications</option>
+
+<option>Weather Only</option>
+
+<option>Market Prices Only</option>
+
+<option>Diseases Only</option>
+
+<option>Disable Notifications</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+AI Recommendation Level
+
+</label>
+
+<select id="aiLevel">
+
+<option>Basic</option>
+
+<option selected>Advanced</option>
+
+<option>Expert</option>
+
+</select>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="content-card">
+
+<div class="card-header">
+
+<h2>
+
+<i class="fa-solid fa-chart-column"></i>
+
+Farming Statistics
+
+</h2>
+
+<p>
+
+Overview of your AgriVision AI usage.
+
+</p>
+
+</div>
+
+<div class="stats-grid">
+
+<div class="stat-box">
+
+<i class="fa-solid fa-seedling"></i>
+
+<h3 id="cropCount">
+
+18
+
+</h3>
+
+<p>
+
+Crop Recommendations
+
+</p>
+
+</div>
+
+<div class="stat-box">
+
+<i class="fa-solid fa-virus"></i>
+
+<h3 id="diseaseCount">
+
+24
+
+</h3>
+
+<p>
+
+Disease Scans
+
+</p>
+
+</div>
+
+<div class="stat-box">
+
+<i class="fa-solid fa-droplet"></i>
+
+<h3 id="irrigationCount">
+
+15
+
+</h3>
+
+<p>
+
+Irrigation Reports
+
+</p>
+
+</div>
+
+<div class="stat-box">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<h3 id="marketCount">
+
+42
+
+</h3>
+
+<p>
+
+Market Searches
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+<section class="content-card">
+
+<div class="card-header">
+
+<h2>
+
+<i class="fa-solid fa-trophy"></i>
+
+Achievements
+
+</h2>
+
+<p>
+
+Your farming milestones and AgriVision AI achievements.
+
+</p>
+
+</div>
+
+<div class="achievement-grid">
+
+<div class="achievement-card">
+
+<i class="fa-solid fa-medal"></i>
+
+<h3>
+
+Smart Farmer
+
+</h3>
+
+<p>
+
+Completed 100+ AI recommendations.
+
+</p>
+
+</div>
+
+<div class="achievement-card">
+
+<i class="fa-solid fa-award"></i>
+
+<h3>
+
+Disease Expert
+
+</h3>
+
+<p>
+
+Analyzed more than 50 crop diseases.
+
+</p>
+
+</div>
+
+<div class="achievement-card">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<h3>
+
+Market Analyst
+
+</h3>
+
+<p>
+
+Tracked market prices regularly.
+
+</p>
+
+</div>
+
+<div class="achievement-card">
+
+<i class="fa-solid fa-leaf"></i>
+
+<h3>
+
+Eco Farmer
+
+</h3>
+
+<p>
+
+Promoting sustainable farming practices.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="content-card">
+
+<div class="card-header">
+
+<h2>
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+Recent Activity
+
+</h2>
+
+<p>
+
+Latest activities performed in AgriVision AI.
+
+</p>
+
+</div>
+
+<div class="activity-list">
+
+<div class="activity-item">
+
+<div class="activity-icon">
+
+<i class="fa-solid fa-seedling"></i>
+
+</div>
+
+<div class="activity-info">
+
+<h4>
+
+Crop Recommendation Generated
+
+</h4>
+
+<p>
+
+AI suggested Wheat for current season.
+
+</p>
+
+</div>
+
+<span>
+
+Today
+
+</span>
+
+</div>
+
+<div class="activity-item">
+
+<div class="activity-icon">
+
+<i class="fa-solid fa-virus"></i>
+
+</div>
+
+<div class="activity-info">
+
+<h4>
+
+Disease Detection Completed
+
+</h4>
+
+<p>
+
+Tomato leaf disease analyzed successfully.
+
+</p>
+
+</div>
+
+<span>
+
+Yesterday
+
+</span>
+
+</div>
+
+<div class="activity-item">
+
+<div class="activity-icon">
+
+<i class="fa-solid fa-cloud-sun-rain"></i>
+
+</div>
+
+<div class="activity-info">
+
+<h4>
+
+Weather Forecast Checked
+
+</h4>
+
+<p>
+
+Viewed 7-day weather prediction.
+
+</p>
+
+</div>
+
+<span>
+
+2 Days Ago
+
+</span>
+
+</div>
+
+<div class="activity-item">
+
+<div class="activity-icon">
+
+<i class="fa-solid fa-indian-rupee-sign"></i>
+
+</div>
+
+<div class="activity-info">
+
+<h4>
+
+Market Price Viewed
+
+</h4>
+
+<p>
+
+Checked Wheat mandi prices.
+
+</p>
+
+</div>
+
+<span>
+
+3 Days Ago
+
+</span>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="content-card">
+
+<div class="card-header">
+
+<h2>
+
+<i class="fa-solid fa-lock"></i>
+
+Account Security
+
+</h2>
+
+<p>
+
+Manage your login credentials securely.
+
+</p>
+
+</div>
+
+<div class="form-grid">
+
+<div class="input-group">
+
+<label>
+
+Current Password
+
+</label>
+
+<input
+
+type="password"
+
+id="currentPassword"
+
+placeholder="Enter current password">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+New Password
+
+</label>
+
+<input
+
+type="password"
+
+id="newPassword"
+
+placeholder="Enter new password">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Confirm Password
+
+</label>
+
+<input
+
+type="password"
+
+id="confirmPassword"
+
+placeholder="Confirm new password">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Two-Factor Authentication
+
+</label>
+
+<select id="twoFactor">
+
+<option>Disabled</option>
+
+<option selected>Enabled</option>
+
+</select>
+
+</div>
+
+</div>
+
+</section>
+<section class="action-section">
+
+<div class="action-buttons">
+
+<button
+
+id="saveProfile"
+
+class="primary-btn">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Changes
+
+</button>
+
+<button
+
+id="resetProfile"
+
+class="secondary-btn">
+
+<i class="fa-solid fa-rotate-left"></i>
+
+Reset
+
+</button>
+
+<button
+
+id="exportProfile"
+
+class="secondary-btn">
+
+<i class="fa-solid fa-file-export"></i>
+
+Export Profile
+
+</button>
+
+<button
+
+id="importProfile"
+
+class="secondary-btn">
+
+<i class="fa-solid fa-file-import"></i>
+
+Import Profile
+
+</button>
+
+<input
+
+type="file"
+
+id="importFile"
+
+accept=".json"
+
+hidden>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<footer class="profile-footer">
+
+<div class="footer-content">
+
+<p>
+
+© 2026 AgriVision AI • Farmer Profile Management
+
+</p>
+
+<p>
+
+Smart Agriculture • AI Powered • Secure Cloud Ready
+
+</p>
+
+</div>
+
+</footer>
+
+</div>
+
+<div
+
+id="toast"
+
+class="toast hidden">
+
+<i class="fa-solid fa-circle-check"></i>
+
+<span id="toastMessage">
+
+Success
+
+</span>
+
+</div>
+
+<div
+
+id="pageLoader"
+
+class="page-loader">
+
+<div class="loader">
+
+<div class="loader-circle"></div>
+
+<h2>
+
+Loading Profile...
+
+</h2>
+
+<p>
+
+Preparing Farmer Dashboard
+
+</p>
+
+</div>
+
+</div>
+
+<button
+
+id="scrollTopBtn"
+
+class="scroll-top">
+
+<i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+
+AOS.init({
+
+duration:800,
+
+once:true
+
+});
+
+</script>
+
+<script src="js/profile.js"></script>
+
+</body>
+
+</html>

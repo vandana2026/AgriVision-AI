@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AgriVision | History</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+<link rel="stylesheet" href="css/history.css">
+
+</head>
+
+<body>
+
+<div class="history-page">
+
+<!-- ================= HEADER ================= -->
+
+<header class="page-header">
+
+<div class="header-left">
+
+<h1>
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+History
+
+</h1>
+
+<p>
+
+View all your previous AI analyses, recommendations, reports and predictions from every AgriVision module.
+
+</p>
+
+</div>
+
+<div class="header-right">
+
+<a href="dashboard.html" class="back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back Dashboard
+
+</a>
+
+</div>
+
+</header>
+
+<!-- ================= SUMMARY ================= -->
+
+<section class="summary-grid">
+
+<div class="summary-card">
+
+<div class="summary-icon green">
+
+<i class="fa-solid fa-clock"></i>
+
+</div>
+
+<div>
+
+<h2 id="totalHistory">0</h2>
+
+<p>Total Records</p>
+
+</div>
+
+</div>
+
+<div class="summary-card">
+
+<div class="summary-icon blue">
+
+<i class="fa-solid fa-calendar-day"></i>
+
+</div>
+
+<div>
+
+<h2 id="todayReports">0</h2>
+
+<p>Today's Reports</p>
+
+</div>
+
+</div>
+
+<div class="summary-card">
+
+<div class="summary-icon orange">
+
+<i class="fa-solid fa-seedling"></i>
+
+</div>
+
+<div>
+
+<h2 id="cropHistory">0</h2>
+
+<p>Crop Records</p>
+
+</div>
+
+</div>
+
+<div class="summary-card">
+
+<div class="summary-icon purple">
+
+<i class="fa-solid fa-chart-line"></i>
+
+</div>
+
+<div>
+
+<h2 id="marketHistory">0</h2>
+
+<p>Market Searches</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= FILTER ================= -->
+
+<section class="filter-card">
+
+<div class="card-header">
+
+<h2>
+
+<i class="fa-solid fa-filter"></i>
+
+History Filters
+
+</h2>
+
+<p>
+
+Search, filter and sort your previous AI history.
+
+</p>
+
+</div>
+
+<form id="historyFilterForm">
+
+<div class="filter-grid">
+
+<div class="input-group">
+
+<label>Module</label>
+
+<select id="moduleFilter">
+
+<option value="all">All Modules</option>
+
+<option>Disease Detection</option>
+
+<option>Weed Detection</option>
+
+<option>Vegetable Detection</option>
+
+<option>Fruit Disease</option>
+
+<option>Crop Recommendation</option>
+
+<option>Fertilizer</option>
+
+<option>Irrigation</option>
+
+<option>Weather</option>
+
+<option>Market Price</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>Date</label>
+
+<input type="date" id="dateFilter">
+
+</div>
+
+<div class="input-group">
+
+<label>Search</label>
+
+<input
+type="text"
+id="searchHistory"
+placeholder="Search history...">
+
+</div>
+
+<div class="input-group">
+
+<label>Sort</label>
+
+<select id="sortHistory">
+
+<option>Newest First</option>
+
+<option>Oldest First</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div class="filter-button">
+
+<button type="submit" id="filterBtn">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Apply Filter
+
+</button>
+
+</div>
+
+</form>
+
+</section>
+
+<!-- ================= HISTORY TABLE START ================= -->
+
+<section class="table-card">
+
+<div class="card-header">
+
+<h2>
+
+<i class="fa-solid fa-table"></i>
+
+History Records
+
+</h2>
+
+<p>
+
+Complete list of previous AI reports.
+
+</p>
+
+</div>
+
+<div class="table-responsive">
+
+<table class="history-table">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Module</th>
+
+<th>Title</th>
+
+<th>Date</th>
+
+<th>Status</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="historyTable">
+    <tr>
+<td colspan="6" class="no-data">
+
+No History Available
+
+</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- ================= HISTORY DETAILS ================= -->
+
+<section class="details-card">
+
+<div class="card-header">
+
+<h2>
+
+<i class="fa-solid fa-circle-info"></i>
+
+History Details
+
+</h2>
+
+<p>
+
+Select a history record to view complete information.
+
+</p>
+
+</div>
+
+<div class="details-grid">
+
+<div class="detail-box">
+
+<label>Module</label>
+
+<p id="historyModule">--</p>
+
+</div>
+
+<div class="detail-box">
+
+<label>Title</label>
+
+<p id="historyTitle">--</p>
+
+</div>
+
+<div class="detail-box">
+
+<label>Date & Time</label>
+
+<p id="historyDate">--</p>
+
+</div>
+
+<div class="detail-box full">
+
+<label>Prediction / Result</label>
+
+<p id="historyResult">
+
+Select any history record to view details.
+
+</p>
+
+</div>
+
+<div class="detail-box full">
+
+<label>AI Recommendation</label>
+
+<p id="historyRecommendation">
+
+Waiting...
+
+</p>
+
+</div>
+
+</div>
+
+<div class="action-buttons">
+
+<button
+id="downloadHistory"
+class="green-btn">
+
+<i class="fa-solid fa-download"></i>
+
+Export Record
+
+</button>
+
+<button
+id="deleteHistory"
+class="red-btn">
+
+<i class="fa-solid fa-trash"></i>
+
+Delete Record
+
+</button>
+
+<button
+id="clearHistory"
+class="dark-btn">
+
+<i class="fa-solid fa-trash-can"></i>
+
+Clear All
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ================= PAGINATION ================= -->
+
+<section class="pagination-card">
+
+<button id="prevPage">
+
+<i class="fa-solid fa-angle-left"></i>
+
+Previous
+
+</button>
+
+<span id="pageNumber">
+
+Page 1 of 1
+
+</span>
+
+<button id="nextPage">
+
+Next
+
+<i class="fa-solid fa-angle-right"></i>
+
+</button>
+
+</section>
+
+<!-- ================= LOADER ================= -->
+
+<div
+class="prediction-loader hidden"
+id="historyLoader">
+
+<div class="loader-circle"></div>
+
+<h3>
+
+Loading History...
+
+</h3>
+
+<p>
+
+Please wait while AgriVision loads your previous records.
+
+</p>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="page-footer">
+
+<p>
+
+© 2026 AgriVision • AI Smart Agriculture System
+
+</p>
+
+</footer>
+
+</div>
+
+<script src="js/history.js"></script>
+
+</body>
+
+</html>

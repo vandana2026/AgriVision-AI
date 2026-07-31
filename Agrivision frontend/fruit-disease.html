@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>AgriVision | Fruit Disease Detection</title>
+
+<!-- Google Font -->
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<!-- Font Awesome -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+<!-- CSS -->
+
+<link rel="stylesheet" href="css/fruit.css">
+</head>
+
+<body>
+
+<div class="fruit-page">
+
+<!--==============================
+PAGE HEADER
+===============================-->
+
+<header class="page-header">
+
+<div class="header-left">
+
+<h1>
+
+<i class="fa-solid fa-apple-whole"></i>
+
+AI Fruit Disease Detection
+
+</h1>
+
+<p>
+
+Upload a fruit image to identify fruit type,
+detect diseases,
+measure severity,
+view confidence score,
+treatment recommendations,
+and AI health analysis.
+
+</p>
+
+</div>
+
+<div class="header-right">
+
+<a
+href="dashboard.html"
+class="back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back Dashboard
+
+</a>
+
+</div>
+
+</header>
+
+<!--==============================
+MAIN GRID
+===============================-->
+
+<div class="fruit-grid">
+
+<!--==============================
+UPLOAD CARD
+===============================-->
+
+<div class="upload-card">
+
+<div class="card-header">
+
+<h2>
+
+Upload Fruit Image
+
+</h2>
+
+<p>
+
+Supported:
+JPG,
+PNG,
+JPEG
+
+Maximum:
+10 MB
+
+</p>
+
+</div>
+
+<div
+class="upload-box"
+id="uploadBox">
+
+<input
+
+type="file"
+
+id="imageInput"
+
+accept="image/*"
+
+hidden>
+
+<div class="image-placeholder">
+
+<i class="fa-solid fa-cloud-arrow-up"></i>
+
+<h3>
+
+Drop Fruit Image Here
+
+</h3>
+
+<p>
+
+or click to browse
+
+</p>
+
+</div>
+
+<img
+
+id="previewImage"
+
+alt="Preview">
+
+</div>
+
+<div class="upload-actions">
+
+<button
+
+class="primary-btn"
+
+id="browseBtn">
+
+<i class="fa-solid fa-folder-open"></i>
+
+Browse
+
+</button>
+
+<button
+
+class="secondary-btn"
+
+id="cameraBtn">
+
+<i class="fa-solid fa-camera"></i>
+
+Camera
+
+</button>
+
+</div>
+
+<div class="file-grid">
+
+<div class="file-card">
+
+<span>
+
+File Name
+
+</span>
+
+<strong id="fileName">
+
+No File
+
+</strong>
+
+</div>
+
+<div class="file-card">
+
+<span>
+
+Size
+
+</span>
+
+<strong id="fileSize">
+
+0 MB
+
+</strong>
+
+</div>
+
+<div class="file-card">
+
+<span>
+
+Type
+
+</span>
+
+<strong id="fileType">
+
+-
+
+</strong>
+
+</div>
+
+</div>
+
+<div class="action-buttons">
+
+<button
+
+class="analyze-btn"
+
+id="analyzeBtn">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Analyze Fruit
+
+</button>
+
+<button
+
+class="reset-btn"
+
+id="resetBtn">
+
+<i class="fa-solid fa-rotate-right"></i>
+
+Reset
+
+</button>
+
+</div>
+
+</div>
+<!--==============================
+RESULT CARD
+===============================-->
+
+<div class="result-card">
+
+<div class="card-header">
+
+<h2>
+
+AI Disease Detection Result
+
+</h2>
+
+<p>
+
+AI identified fruit and disease analysis
+
+</p>
+
+</div>
+
+<!-- AI Loader -->
+
+<div class="ai-loader hidden" id="aiLoader">
+
+<div class="loader-circle"></div>
+
+<h3>
+
+Analyzing Fruit...
+
+</h3>
+
+<p>
+
+AI is detecting fruit type and possible diseases.
+
+</p>
+
+</div>
+
+<!-- Prediction -->
+
+<div class="prediction-card hidden" id="predictionCard">
+
+<div class="prediction-top">
+
+<div class="prediction-icon">
+
+<i class="fa-solid fa-apple-whole"></i>
+
+</div>
+
+<div>
+
+<h2 id="fruitName">
+
+Unknown Fruit
+
+</h2>
+
+<p id="fruitScientific">
+
+Scientific Name
+
+</p>
+
+</div>
+
+</div>
+
+<!-- Result Grid -->
+
+<div class="result-grid">
+
+<div class="result-box">
+
+<span>Disease</span>
+
+<strong id="diseaseName">
+
+Healthy
+
+</strong>
+
+</div>
+
+<div class="result-box">
+
+<span>Confidence</span>
+
+<strong id="confidenceValue">
+
+0%
+
+</strong>
+
+</div>
+
+<div class="result-box">
+
+<span>Severity</span>
+
+<strong id="severityValue">
+
+Low
+
+</strong>
+
+</div>
+
+<div class="result-box">
+
+<span>Status</span>
+
+<strong id="statusValue">
+
+Healthy
+
+</strong>
+
+</div>
+
+</div>
+
+<!-- Confidence -->
+
+<div class="confidence-section">
+
+<div class="confidence-header">
+
+<span>
+
+Detection Confidence
+
+</span>
+
+<span id="confidencePercent">
+
+0%
+
+</span>
+
+</div>
+
+<div class="progress-box">
+
+<div
+
+class="progress"
+
+id="confidenceBar">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Download -->
+
+<div class="prediction-buttons">
+
+<button
+
+class="download-btn"
+
+id="downloadBtn">
+
+<i class="fa-solid fa-download"></i>
+
+Download Report
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!--==============================
+FRUIT DETAILS
+===============================-->
+
+<section class="info-section">
+
+<div class="info-card">
+
+<h2>
+
+Fruit Information
+
+</h2>
+
+<div class="info-grid">
+
+<div class="info-item">
+
+<h4>
+
+Fruit Name
+
+</h4>
+
+<p id="detailFruit">
+
+Unknown
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Scientific Name
+
+</h4>
+
+<p id="detailScientific">
+
+-
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Disease
+
+</h4>
+
+<p id="detailDisease">
+
+Healthy
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Confidence
+
+</h4>
+
+<p id="detailConfidence">
+
+0%
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+<!--==============================
+TREATMENT & PREVENTION
+===============================-->
+
+<div class="info-card">
+
+<h2>
+
+Treatment Recommendation
+
+</h2>
+
+<div class="treatment-box">
+
+<h3 id="treatmentTitle">
+
+No Recommendation
+
+</h3>
+
+<p id="treatmentText">
+
+Upload a fruit image to receive AI disease treatment recommendations.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="info-card">
+
+<h2>
+
+Prevention Tips
+
+</h2>
+
+<div class="prevention-box">
+
+<ul id="preventionList">
+
+<li>✔ Maintain proper irrigation.</li>
+
+<li>✔ Remove infected leaves and fruits.</li>
+
+<li>✔ Use certified healthy seeds.</li>
+
+<li>✔ Monitor crops regularly.</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==============================
+AI INSIGHTS
+===============================-->
+
+<section class="insights-section">
+
+<div class="card-header">
+
+<h2>
+
+AI Disease Insights
+
+</h2>
+
+<p>
+
+Smart disease analysis generated by AgriVision AI.
+
+</p>
+
+</div>
+
+<div class="insight-grid">
+
+<div class="insight-card">
+
+<div class="insight-icon">
+
+<i class="fa-solid fa-virus"></i>
+
+</div>
+
+<h3>
+
+Disease Analysis
+
+</h3>
+
+<p id="diseaseInsight">
+
+Upload a fruit image to detect disease.
+
+</p>
+
+</div>
+
+<div class="insight-card">
+
+<div class="insight-icon">
+
+<i class="fa-solid fa-shield-virus"></i>
+
+</div>
+
+<h3>
+
+Risk Level
+
+</h3>
+
+<p id="riskInsight">
+
+AI will estimate the disease risk level.
+
+</p>
+
+</div>
+
+<div class="insight-card">
+
+<div class="insight-icon">
+
+<i class="fa-solid fa-stethoscope"></i>
+
+</div>
+
+<h3>
+
+AI Recommendation
+
+</h3>
+
+<p id="aiRecommendation">
+
+Recommended treatment will appear here.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==============================
+HEALTH STATUS
+===============================-->
+
+<section class="health-section">
+
+<div class="health-card">
+
+<div class="health-icon">
+
+<i class="fa-solid fa-heart-circle-check"></i>
+
+</div>
+
+<div>
+
+<h2>
+
+Fruit Health Score
+
+</h2>
+
+<h1 id="healthScore">
+
+100%
+
+</h1>
+
+<p>
+
+Calculated using AI confidence and disease severity.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+<!--==============================
+DETECTION HISTORY
+===============================-->
+
+<section class="history-section">
+
+<div class="card-header">
+
+<h2>
+
+Recent Detection History
+
+</h2>
+
+<p>
+
+Your latest fruit disease detection results.
+
+</p>
+
+</div>
+
+<div class="history-list" id="historyList">
+
+<div class="history-empty">
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+<p>
+
+No detection history available.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==============================
+DISEASE SEVERITY GUIDE
+===============================-->
+
+<section class="severity-section">
+
+<div class="card-header">
+
+<h2>
+
+Disease Severity Guide
+
+</h2>
+
+<p>
+
+Understand AI disease severity levels.
+
+</p>
+
+</div>
+
+<div class="severity-grid">
+
+<div class="severity-card low">
+
+<h3>
+
+🟢 Low
+
+</h3>
+
+<p>
+
+Healthy fruit with little or no visible disease symptoms.
+
+</p>
+
+</div>
+
+<div class="severity-card medium">
+
+<h3>
+
+🟡 Medium
+
+</h3>
+
+<p>
+
+Early disease symptoms detected. Preventive treatment is recommended.
+
+</p>
+
+</div>
+
+<div class="severity-card high">
+
+<h3>
+
+🔴 High
+
+</h3>
+
+<p>
+
+Severe disease detected. Immediate treatment is strongly recommended.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==============================
+AI SUMMARY
+===============================-->
+
+<section class="summary-section">
+
+<div class="summary-card">
+
+<h2>
+
+AI Summary
+
+</h2>
+
+<p id="summaryText">
+
+Upload a fruit image to receive a complete AI-generated disease summary, treatment suggestions, and preventive measures.
+
+</p>
+
+</div>
+
+</section>
+
+<!--==============================
+FOOTER
+===============================-->
+
+<footer class="page-footer">
+
+<p>
+
+© 2026 AgriVision AI • Fruit Disease Detection System
+
+</p>
+
+</footer>
+<!--==============================
+TOAST NOTIFICATION
+===============================-->
+
+<div
+id="toast"
+class="toast hidden">
+
+<span id="toastMessage">
+
+Success
+
+</span>
+
+</div>
+
+<!--==============================
+PAGE LOADER
+===============================-->
+
+<div
+id="pageLoader"
+class="page-loader hidden">
+
+<div class="loader-circle"></div>
+
+<h3>
+
+Processing...
+
+</h3>
+
+<p>
+
+Please wait while AI analyzes your fruit image.
+
+</p>
+
+</div>
+
+</div>
+
+<!--==============================
+JAVASCRIPT
+===============================-->
+<script src="js/fruit.js"></script>
+
+</body>
+
+</html>

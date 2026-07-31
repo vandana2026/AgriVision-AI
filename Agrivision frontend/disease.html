@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>AgriVision | Disease Detection</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+        href="css/disease.css">
+
+</head>
+
+<body>
+
+<div class="disease-page">
+
+    <!--==============================
+        HEADER
+    ==============================-->
+
+    <header class="page-header">
+
+        <div class="header-left">
+
+            <h1>
+
+                <i class="fa-solid fa-virus"></i>
+
+                AI Disease Detection
+
+            </h1>
+
+            <p>
+
+                Upload a crop or leaf image and let Artificial Intelligence
+                detect diseases with confidence score, treatment and prevention.
+
+            </p>
+
+        </div>
+
+        <div class="header-right">
+
+            <button
+                class="back-btn"
+                onclick="window.location.href='dashboard.html'">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Dashboard
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <!--==============================
+        MAIN GRID
+    ==============================-->
+
+    <div class="disease-grid">
+
+        <!--==============================
+            LEFT PANEL
+        ==============================-->
+
+        <section class="upload-card">
+
+            <div class="card-header">
+
+                <h2>
+
+                    Upload Crop Image
+
+                </h2>
+
+                <p>
+
+                    JPG, PNG or JPEG Supported
+
+                </p>
+
+            </div>
+
+            <!-- Hidden File -->
+
+            <input
+
+                type="file"
+
+                id="imageInput"
+
+                accept="image/*"
+
+                hidden>
+
+            <!-- Upload Box -->
+
+            <div
+                class="upload-box"
+                id="uploadBox">
+
+                <div
+                    class="image-placeholder">
+
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                    <h3>
+
+                        Drag & Drop Image
+
+                    </h3>
+
+                    <p>
+
+                        or click Browse Image
+
+                    </p>
+
+                </div>
+
+                <img
+
+                    id="previewImage"
+
+                    alt="Preview">
+
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="upload-actions">
+
+                <button
+
+                    id="browseBtn"
+
+                    class="primary-btn">
+
+                    <i class="fa-solid fa-folder-open"></i>
+
+                    Browse Image
+
+                </button>
+
+                <button
+
+                    id="cameraBtn"
+
+                    class="secondary-btn">
+
+                    <i class="fa-solid fa-camera"></i>
+
+                    Camera
+
+                </button>
+
+            </div>
+
+            <!-- File Information -->
+
+            <div class="file-grid">
+
+                <div class="file-card">
+
+                    <span>
+
+                        File Name
+
+                    </span>
+
+                    <strong
+
+                        id="fileName">
+
+                        No File
+
+                    </strong>
+
+                </div>
+
+                <div class="file-card">
+
+                    <span>
+
+                        Size
+
+                    </span>
+
+                    <strong
+
+                        id="fileSize">
+
+                        0 MB
+
+                    </strong>
+
+                </div>
+
+                <div class="file-card">
+
+                    <span>
+
+                        Type
+
+                    </span>
+
+                    <strong
+
+                        id="fileType">
+
+                        -
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <!-- Action -->
+
+            <div class="action-buttons">
+
+                <button
+
+                    id="analyzeBtn"
+
+                    class="analyze-btn">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Analyze Image
+
+                </button>
+
+                <button
+
+                    id="resetBtn"
+
+                    class="reset-btn">
+
+                    <i class="fa-solid fa-rotate-right"></i>
+
+                    Reset
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!--==============================
+            RIGHT PANEL
+        ==============================-->
+
+        <section class="result-card">
+
+            <div class="card-header">
+
+                <h2>
+
+                    AI Prediction Result
+
+                </h2>
+
+                <p>
+
+                    Artificial Intelligence Analysis
+
+                </p>
+
+            </div>
+
+            <!--==============================
+                LOADING
+            ==============================-->
+
+            <div
+
+                id="aiLoader"
+
+                class="ai-loader hidden">
+
+                <div class="loader-circle"></div>
+
+                <h3>
+
+                    AI is Analyzing...
+
+                </h3>
+
+                <p>
+
+                    Please wait while our AI model analyzes your crop image.
+
+                </p>
+
+            </div>
+
+            <!--==============================
+                RESULT
+            ==============================-->
+
+            <div
+
+                id="predictionCard"
+
+                class="prediction-card hidden">
+
+                <!-- Disease -->
+
+                <div class="prediction-top">
+
+                    <div class="prediction-icon">
+
+                        <i class="fa-solid fa-leaf"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2
+
+                            id="diseaseName">
+
+                            Waiting...
+
+                        </h2>
+
+                        <p>
+
+                            AI Disease Prediction
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Result Grid -->
+
+                <div class="result-grid">
+
+                    <div class="result-box">
+
+                        <span>
+
+                            Confidence
+
+                        </span>
+
+                        <strong
+
+                            id="confidenceValue">
+
+                            0%
+
+                        </strong>
+
+                    </div>
+
+                    <div class="result-box">
+
+                        <span>
+
+                            Severity
+
+                        </span>
+
+                        <strong
+
+                            id="severityValue"
+
+                            class="badge-success">
+
+                            -
+
+                        </strong>
+
+                    </div>
+
+                    <div class="result-box">
+
+                        <span>
+
+                            Medicine
+
+                        </span>
+
+                        <strong
+
+                            id="medicineValue">
+
+                            -
+
+                        </strong>
+
+                    </div>
+
+                    <div class="result-box">
+
+                        <span>
+
+                            Treatment
+
+                        </span>
+
+                        <strong
+
+                            id="treatmentValue">
+
+                            -
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <!--==============================
+                    CONFIDENCE
+                ==============================-->
+
+                <div class="confidence-section">
+
+                    <div class="confidence-header">
+
+                        <span>
+
+                            AI Confidence
+
+                        </span>
+
+                        <strong
+
+                            id="confidenceValue2">
+
+                            High
+
+                        </strong>
+
+                    </div>
+
+                    <div class="progress-box">
+
+                        <div
+
+                            id="confidenceBar"
+
+                            class="progress">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!--==============================
+                    ACTION BUTTONS
+                ==============================-->
+
+                <div class="prediction-buttons">
+
+                    <button
+
+                        id="downloadBtn"
+
+                        class="download-btn">
+
+                        <i class="fa-solid fa-download"></i>
+
+                        Download Report
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!--==========================================
+        DISEASE INFORMATION
+    ===========================================-->
+
+    <section class="info-section">
+
+        <div class="info-card">
+
+            <div class="card-header">
+
+                <h2>
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    Disease Information
+
+                </h2>
+
+            </div>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+
+                    <h4>
+
+                        Disease Name
+
+                    </h4>
+
+                    <p id="detailDisease">
+
+                        Waiting for AI Prediction...
+
+                    </p>
+
+                </div>
+
+                <div class="info-item">
+
+                    <h4>
+
+                        Severity Level
+
+                    </h4>
+
+                    <p id="detailSeverity">
+
+                        -
+
+                    </p>
+
+                </div>
+
+                <div class="info-item">
+
+                    <h4>
+
+                        Confidence
+
+                    </h4>
+
+                    <p id="detailConfidence">
+
+                        -
+
+                    </p>
+
+                </div>
+
+                <div class="info-item">
+
+                    <h4>
+
+                        Estimated Risk
+
+                    </h4>
+
+                    <p id="riskLevel">
+
+                        -
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!--==============================
+            MEDICINE
+        ==============================-->
+
+        <div class="info-card">
+
+            <div class="card-header">
+
+                <h2>
+
+                    <i class="fa-solid fa-pills"></i>
+
+                    Recommended Medicine
+
+                </h2>
+
+            </div>
+
+            <div class="medicine-box">
+
+                <h3 id="detailMedicine">
+
+                    Waiting...
+
+                </h3>
+
+                <p id="medicineDescription">
+
+                    AI will recommend medicine after prediction.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!--==============================
+            TREATMENT
+        ==============================-->
+
+        <div class="info-card">
+
+            <div class="card-header">
+
+                <h2>
+
+                    <i class="fa-solid fa-syringe"></i>
+
+                    Treatment Plan
+
+                </h2>
+
+            </div>
+
+            <div class="treatment-box">
+
+                <p id="detailTreatment">
+
+                    Upload an image to receive treatment suggestions.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--==========================================
+        PREVENTION TIPS
+    ===========================================-->
+
+    <section class="prevention-section">
+
+        <div class="card-header">
+
+            <h2>
+
+                <i class="fa-solid fa-shield-virus"></i>
+
+                Prevention Tips
+
+            </h2>
+
+        </div>
+
+        <div class="tips-grid">
+
+            <div class="tip-card">
+
+                <i class="fa-solid fa-seedling"></i>
+
+                <h3>
+
+                    Healthy Seeds
+
+                </h3>
+
+                <p>
+
+                    Always use certified disease-free seeds.
+
+                </p>
+
+            </div>
+
+            <div class="tip-card">
+
+                <i class="fa-solid fa-droplet"></i>
+
+                <h3>
+
+                    Smart Irrigation
+
+                </h3>
+
+                <p>
+
+                    Avoid excessive watering to prevent fungal infection.
+
+                </p>
+
+            </div>
+
+            <div class="tip-card">
+
+                <i class="fa-solid fa-wind"></i>
+
+                <h3>
+
+                    Air Circulation
+
+                </h3>
+
+                <p>
+
+                    Keep proper spacing between plants.
+
+                </p>
+
+            </div>
+
+            <div class="tip-card">
+
+                <i class="fa-solid fa-flask"></i>
+
+                <h3>
+
+                    Fungicide
+
+                </h3>
+
+                <p>
+
+                    Spray only the recommended fungicide.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>

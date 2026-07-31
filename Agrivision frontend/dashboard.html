@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AgriVision AI Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--green:#16a34a;--green-dark:#15803d;--green-soft:#dcfce7;--green-soft-2:#f0fdf4;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--card:#ffffff;--shadow:0 10px 30px rgba(22,163,74,.08);--shadow-2:0 18px 40px rgba(15,23,42,.08);--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Poppins',sans-serif;background:var(--green-soft-2);color:var(--text);overflow-x:hidden}a{text-decoration:none;color:inherit}button,input{font:inherit}button{cursor:pointer;border:0}img{max-width:100%;display:block}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:275px;flex-shrink:0;background:linear-gradient(180deg,#0f9d58,#16a34a);color:#fff;padding:24px 18px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;gap:18px;box-shadow:var(--shadow-2);z-index:20}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 6px 16px}.brand .logo{width:46px;height:46px;border-radius:14px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:22px}.brand h1{margin:0;font-size:20px;line-height:1.1}.brand p{margin:2px 0 0;color:rgba(255,255,255,.8);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:8px;flex:1;overflow:auto;padding-right:6px}.nav a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;color:#ecfdf5;font-weight:500;transition:.25s}.nav a i{width:18px;text-align:center}.nav a:hover,.nav a.active{background:rgba(255,255,255,.14);transform:translateX(4px)}
+.user-card{margin-top:auto;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:18px;text-align:center}.user-card .avatar{width:72px;height:72px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;font-size:30px;margin:0 auto 12px}.user-card h3{margin:0 0 4px;font-size:18px}.user-card span{color:rgba(255,255,255,.86);font-size:13px}
+.main{margin-left:275px;flex:1;padding:22px}
+.topbar{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border:1px solid rgba(226,232,240,.9);border-radius:24px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:var(--shadow)}
+.top-left,.top-right{display:flex;align-items:center;gap:14px}.menu-btn{width:46px;height:46px;border-radius:14px;background:var(--green-soft);color:var(--green);font-size:20px}.search{width:min(420px,52vw);display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:0 16px;height:46px}.search i{color:var(--green)}.search input{width:100%;border:0;outline:0;background:transparent;color:var(--text)}.weather-pill,.bell,.profile-pill{background:#fff;border:1px solid var(--border);border-radius:16px;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 8px 20px rgba(15,23,42,.04)}.weather-pill i{color:var(--green);font-size:18px}.bell{position:relative;width:46px;height:46px;justify-content:center;padding:0}.bell .dot{position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;background:#ef4444;color:#fff;font-size:12px;display:grid;place-items:center;border:2px solid #fff}.profile-pill img{width:36px;height:36px;border-radius:50%;object-fit:cover}.profile-pill .meta{display:flex;flex-direction:column;line-height:1.1}.profile-pill .meta strong{font-size:14px}.profile-pill .meta span{font-size:12px;color:var(--muted)}
+.hero{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:18px 4px 12px}.hero h2{margin:0;font-size:28px;color:var(--green-dark)}.hero p{margin:6px 0 0;color:var(--muted)}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:14px;font-weight:600;transition:.25s}.btn-primary{background:var(--green);color:#fff}.btn-primary:hover{background:var(--green-dark);transform:translateY(-2px)}.btn-secondary{background:#fff;border:1px solid var(--border)}.btn-secondary:hover{border-color:var(--green);color:var(--green)}
+.banner{background:linear-gradient(135deg,#12b76a,#16a34a);color:#fff;border-radius:28px;padding:28px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;box-shadow:var(--shadow-2)}.banner h3{margin:0 0 12px;font-size:30px}.banner p{margin:0;max-width:560px;line-height:1.75;color:rgba(255,255,255,.95)}.banner .mini-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.banner .mini-actions a{background:#fff;color:var(--green);padding:12px 16px;border-radius:14px;font-weight:600}.banner-illus{justify-self:end;width:min(320px,100%);aspect-ratio:1.35;border-radius:24px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:66px}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin:18px 0 20px}.stat{background:#fff;border:1px solid var(--border);border-radius:20px;padding:18px;box-shadow:var(--shadow);transition:.25s}.stat:hover{transform:translateY(-4px)}.stat .icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:18px;margin-bottom:14px}.bg1{background:#16a34a}.bg2{background:#0ea5e9}.bg3{background:#f59e0b}.bg4{background:#8b5cf6}.bg5{background:#06b6d4}.bg6{background:#ef4444}.stat h4{margin:0 0 4px;font-size:13px;color:var(--muted);font-weight:500}.stat strong{display:block;font-size:24px;line-height:1.1}.stat small{color:#16a34a;font-size:12px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}.panel{background:#fff;border:1px solid var(--border);border-radius:24px;padding:20px;box-shadow:var(--shadow)}.panel h3{margin:0 0 16px;font-size:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.chip{font-size:12px;padding:8px 12px;border-radius:999px;background:#f8fafc;border:1px solid var(--border);color:var(--muted)}
+.chart-box{height:300px}.right-stack{display:grid;gap:18px}.weather-card{background:linear-gradient(135deg,#16a34a,#11a04e);color:#fff;border-radius:24px;padding:22px;min-height:300px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start;box-shadow:var(--shadow-2)}.weather-card .temp{font-size:54px;font-weight:700;line-height:1}.weather-card ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}.weather-card li{display:flex;justify-content:space-between;gap:12px;font-size:14px;opacity:.98}.rec-card .item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eef2f7}.rec-card .item:last-child{border-bottom:0}.rec-card .ico{width:36px;height:36px;border-radius:12px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;flex-shrink:0}.progress-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}.progress-card{text-align:center}.ring{width:110px;height:110px;border-radius:50%;margin:0 auto 10px;background:conic-gradient(var(--green) 0 75%, #e5e7eb 75% 100%);display:grid;place-items:center}.ring span{width:78px;height:78px;border-radius:50%;background:#fff;display:grid;place-items:center;flex-direction:column;font-weight:700}.split{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:18px;margin-top:18px}.table{width:100%;border-collapse:collapse;font-size:14px}.table th,.table td{padding:12px 8px;border-bottom:1px solid #eef2f7;text-align:left}.trend-up{color:#16a34a}.trend-down{color:#ef4444}.activity{display:grid;gap:12px}.activity .row{display:flex;justify-content:space-between;gap:12px;padding:12px;border-radius:16px;background:#f8fafc}.field-view{min-height:240px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#1f7a38,#0f5f2a);position:relative}.field-view:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);background-size:28px 28px}.field-view .map{position:absolute;inset:18px;background:rgba(255,255,255,.06);border-radius:18px;border:2px solid rgba(120,255,140,.6)}
+.tasks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}.list{display:grid;gap:12px}.list .task{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 14px;border:1px solid var(--border);border-radius:16px;background:#fff}.tag{padding:7px 12px;border-radius:999px;font-size:12px;font-weight:600}.tag.high{background:#dcfce7;color:#15803d}.tag.medium{background:#fef3c7;color:#b45309}.tag.low{background:#dbeafe;color:#1d4ed8}.calendar{background:#fff;border:1px solid var(--border);border-radius:20px;padding:16px}.calendar .month{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.calendar .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:12px;color:var(--muted)}.calendar .grid-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}.calendar .grid-days div{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;background:#f8fafc}.calendar .grid-days .active{background:var(--green);color:#fff}
+.footer{margin:18px 0 10px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px}.scroll-top{position:fixed;right:22px;bottom:22px;width:52px;height:52px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow-2);opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s;z-index:50}.scroll-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.toast{position:fixed;top:18px;right:18px;display:flex;align-items:center;gap:10px;background:#16a34a;color:#fff;padding:14px 18px;border-radius:16px;box-shadow:var(--shadow-2);opacity:0;transform:translateY(-16px);visibility:hidden;transition:.25s;z-index:60}.toast.show{opacity:1;visibility:visible;transform:translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.25s;z-index:70;padding:18px}.modal.show{opacity:1;visibility:visible}.modal-card{width:min(460px,100%);background:#fff;border-radius:24px;padding:28px;text-align:center;box-shadow:var(--shadow-2)}.modal-ico{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;margin:0 auto 16px;background:var(--green-soft);color:var(--green);font-size:34px}.modal-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.notification-panel{position:fixed;top:0;right:-420px;width:390px;height:100vh;background:#fff;border-left:1px solid var(--border);box-shadow:-20px 0 40px rgba(15,23,42,.12);z-index:65;transition:.3s;display:flex;flex-direction:column}.notification-panel.active{right:0}.np-head{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}.np-body{padding:16px;display:grid;gap:12px;overflow:auto}.np-item{display:flex;gap:12px;padding:14px;border-radius:16px;background:#f8fafc}.np-item .n-ico{width:40px;height:40px;border-radius:12px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;flex-shrink:0}.hidden{display:none!important}
+@media (max-width: 1280px){.stats{grid-template-columns:repeat(3,1fr)}.grid,.split,.tasks{grid-template-columns:1fr}.progress-wrap{grid-template-columns:1fr 1fr}.banner{grid-template-columns:1fr}.banner-illus{justify-self:start}.main{margin-left:275px}.right-stack{grid-template-columns:1fr 1fr}}
+@media (max-width: 980px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{flex-wrap:wrap}.search{width:100%;order:3}.stats{grid-template-columns:repeat(2,1fr)}.progress-wrap,.right-stack{grid-template-columns:1fr}.notification-panel{width:min(100%,390px)}}
+@media (max-width: 640px){.main{padding:14px}.topbar,.banner,.panel,.weather-card{border-radius:20px}.hero{flex-direction:column}.hero h2{font-size:24px}.stats{grid-template-columns:1fr}.weather-pill .label,.profile-pill .meta,.banner p{display:none}.banner h3{font-size:24px}.footer{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div id="toast" class="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMessage">Ready</span></div>
+<div id="pageLoader" class="modal show"><div class="modal-card"><div class="modal-ico"><i class="fa-solid fa-seedling"></i></div><h2 style="margin:0 0 8px">Loading Dashboard...</h2><p style="margin:0;color:var(--muted)">Preparing AgriVision AI experience</p></div></div>
+<div class="notification-panel" id="notificationPanel"><div class="np-head"><strong>Notifications</strong><button class="btn btn-secondary" id="closeNotification"><i class="fa-solid fa-xmark"></i></button></div><div class="np-body"><div class="np-item"><div class="n-ico"><i class="fa-solid fa-cloud-rain"></i></div><div><strong>Rain expected</strong><div style="color:var(--muted);font-size:13px">Weather alert for tomorrow</div></div></div><div class="np-item"><div class="n-ico"><i class="fa-solid fa-bug"></i></div><div><strong>Disease scan complete</strong><div style="color:var(--muted);font-size:13px">Leaf blight check finished</div></div></div></div></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="brand"><div class="logo"><i class="fa-solid fa-leaf"></i></div><div><h1>AgriVision AI</h1><p>Smart Agriculture</p></div></div>
+<nav class="nav" id="navLinks">
+<a class="active" href="dashboard.html"><i class="fa-solid fa-house"></i>Dashboard</a>
+<a href="disease.html"><i class="fa-solid fa-bug"></i>Disease Detection</a>
+<a href="weed.html"><i class="fa-solid fa-seedling"></i>Weed Detection</a>
+<a href="fruit.html">
+    <i class="fa-solid fa-apple-whole"></i>
+    Fruit Detection
+</a>
+
+<a href="vegetable.html">
+    <i class="fa-solid fa-carrot"></i>
+    Vegetable Detection
+</a>
+<a href="crop.html"><i class="fa-solid fa-leaf"></i>Crop Recommendation</a>
+<a href="fertilizer.html"><i class="fa-solid fa-flask"></i>Fertilizer</a>
+<a href="irrigation.html"><i class="fa-solid fa-droplet"></i>Irrigation</a>
+<a href="weather.html"><i class="fa-solid fa-cloud-sun"></i>Weather</a>
+<a href="market-price.html"><i class="fa-solid fa-chart-line"></i>Market Price</a>
+<a href="chatbot.html"><i class="fa-solid fa-robot"></i>AI Assistant</a>
+<a href="history.html"><i class="fa-solid fa-clock-rotate-left"></i>History</a>
+<a href="reports.html"><i class="fa-solid fa-file-lines"></i>Reports</a>
+<a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a>
+</nav>
+<div class="user-card"><div class="avatar"><i class="fa-solid fa-user"></i></div><h3>Farmer</h3><span>Premium User</span></div>
+</aside>
+<main class="main">
+<header class="topbar">
+<div class="top-left"><button class="menu-btn" id="menuBtn"><i class="fa-solid fa-bars"></i></button><div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchInput" placeholder="Search anything..." /></div></div>
+<div class="top-right"><div class="weather-pill"><i class="fa-solid fa-cloud-sun"></i><div><strong>28°C</strong><div style="font-size:12px;color:var(--muted)">Partly Cloudy</div></div></div><button class="bell" id="notificationBtn" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="dot">3</span></button><div class="profile-pill" id="profileBtn"><img alt="User" src="https://i.pravatar.cc/100?img=12"><div class="meta"><strong>Farmer</strong><span>Premium User</span></div><i class="fa-solid fa-chevron-down" style="color:var(--muted)"></i></div></div>
+</header>
+<section class="hero">
+<div><h2 id="greetingText">Good Morning, Farmer! 👋</h2><p>Welcome back to AgriVision AI Smart Agriculture Dashboard</p></div>
+<div class="hero-actions"><a class="btn btn-primary" href="disease.html"><i class="fa-solid fa-camera"></i>Detect Disease</a><a class="btn btn-secondary" href="chatbot.html"><i class="fa-solid fa-robot"></i>AI Assistant</a></div>
+</section>
+<section class="banner" data-aos="fade-up">
+<div>
+<h3>Smart Farming with Artificial Intelligence</h3>
+<p>Monitor crops, detect diseases, predict weather, optimize irrigation, get fertilizer recommendations, and track market trends from one intelligent dashboard.</p>
+<div class="mini-actions"><a href="crop.html"><i class="fa-solid fa-seedling"></i>Crop AI</a><a href="market.html"><i class="fa-solid fa-chart-line"></i>Market Prices</a></div>
+</div>
+<div class="banner-illus"><i class="fa-solid fa-sprout"></i></div>
+</section>
+<section class="stats">
+<div class="stat" data-aos="fade-up"><div class="icon bg1"><i class="fa-solid fa-seedling"></i></div><h4>Total Fields</h4><strong>12</strong><small>↑ 20% from last month</small></div>
+<div class="stat" data-aos="fade-up"><div class="icon bg2"><i class="fa-solid fa-heart-pulse"></i></div><h4>Healthy Crops</h4><strong>80%</strong><small>↑ 15% from last month</small></div>
+<div class="stat" data-aos="fade-up"><div class="icon bg3"><i class="fa-solid fa-triangle-exclamation"></i></div><h4>Diseases Found</h4><strong>3</strong><small>↓ 10% from last month</small></div>
+<div class="stat" data-aos="fade-up"><div class="icon bg4"><i class="fa-solid fa-droplet"></i></div><h4>Soil Moisture</h4><strong>65%</strong><small>↑ 8% from last month</small></div>
+<div class="stat" data-aos="fade-up"><div class="icon bg5"><i class="fa-solid fa-chart-simple"></i></div><h4>Market Trend</h4><strong>Positive</strong><small>This Week</small></div>
+<div class="stat" data-aos="fade-up"><div class="icon bg6"><i class="fa-solid fa-brain"></i></div><h4>AI Recommendations</h4><strong>7</strong><small>New Today</small></div>
+</section><section class="tasks">
+
+<div class="panel">
+
+<div class="panel-head">
+<h3>AI Detection Modules</h3>
+<span class="chip">Quick Access</span>
+</div>
+
+<div class="list">
+
+<div class="task">
+<div>
+<strong>Plant Disease Detection</strong>
+<div style="font-size:12px;color:var(--muted)">
+Detect diseases from leaf images
+</div>
+</div>
+<a class="btn btn-primary" href="disease.html">
+Open
+</a>
+</div>
+
+<div class="task">
+<div>
+<strong>Fruit Detection</strong>
+<div style="font-size:12px;color:var(--muted)">
+AI Fruit Disease Classification
+</div>
+</div>
+<a class="btn btn-primary" href="fruit.html">
+Open
+</a>
+</div>
+
+<div class="task">
+<div>
+<strong>Vegetable Detection</strong>
+<div style="font-size:12px;color:var(--muted)">
+AI Vegetable Disease Classification
+</div>
+</div>
+<a class="btn btn-primary" href="vegetable.html">
+Open
+</a>
+</div>
+
+<div class="task">
+<div>
+<strong>Weed Detection</strong>
+<div style="font-size:12px;color:var(--muted)">
+Detect weeds using AI
+</div>
+</div>
+<a class="btn btn-primary" href="weed.html">
+Open
+</a>
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="grid">
+<div class="panel" data-aos="fade-right">
+<div class="panel-head"><h3>Crop Health Overview</h3><span class="chip">This Week</span></div>
+<div class="chart-box"><canvas id="healthChart"></canvas></div>
+</div>
+<div class="right-stack">
+<div class="weather-card" data-aos="fade-left">
+<div><div class="temp" id="weatherTemp">28°C</div><div id="weatherStatus">Partly Cloudy</div></div>
+<ul><li><span>Humidity</span><strong id="humidity">60%</strong></li><li><span>Wind</span><strong id="wind">12 km/h</strong></li><li><span>Rain Chance</span><strong id="rainChance">10%</strong></li><li><span>Sunrise</span><strong>5:45 AM</strong></li><li><span>Sunset</span><strong>7:15 PM</strong></li></ul>
+</div>
+<div class="panel rec-card" data-aos="fade-left"><div class="panel-head"><h3>AI Recommendation</h3><span class="chip">Live</span></div><div class="item"><div class="ico"><i class="fa-solid fa-leaf"></i></div><div>Apply organic fertilizer in Field 3</div></div><div class="item"><div class="ico"><i class="fa-solid fa-droplet"></i></div><div>Irrigate Field 7 in next 2 days</div></div><div class="item"><div class="ico"><i class="fa-solid fa-shield-halved"></i></div><div>Monitor for leaf blight in Field 2</div></div><div style="margin-top:10px"><a class="btn btn-secondary" style="width:100%;justify-content:center" href="chatbot.html">View All Recommendations</a></div></div>
+</div>
+</section>
+<section class="progress-wrap">
+<div class="panel progress-card" data-aos="fade-up"><h3>Soil Moisture</h3><div class="ring"><span>65%<small style="display:block;font-weight:400;color:var(--muted);font-size:12px">Optimal</small></span></div><div class="chip" style="display:block;background:var(--green-soft);color:var(--green)">Moisture Level is Good</div></div>
+<div class="panel progress-card" data-aos="fade-up"><h3>Irrigation Status</h3><div class="ring" style="background:conic-gradient(var(--green) 0 75%, #e5e7eb 75% 100%)"><span>75%<small style="display:block;font-weight:400;color:var(--muted);font-size:12px">Completed</small></span></div><div class="activity"><div class="row"><span>Total Fields</span><strong>12</strong></div><div class="row"><span>Irrigated</span><strong>9</strong></div><div class="row"><span>Pending</span><strong>3</strong></div></div></div>
+<div class="panel progress-card" data-aos="fade-up"><h3>Disease Detection</h3><div class="ring" style="background:conic-gradient(var(--green) 0 83%, #e5e7eb 83% 100%)"><span>3<small style="display:block;font-weight:400;color:var(--muted);font-size:12px">Total</small></span></div><div class="activity"><div class="row"><span>Healthy</span><strong>9</strong></div><div class="row"><span>At Risk</span><strong>2</strong></div><div class="row"><span>Diseased</span><strong>1</strong></div></div></div>
+</section>
+<section class="split">
+<div class="panel" data-aos="fade-up"><div class="panel-head"><h3>Market Prices</h3><span class="chip">Live</span></div><table class="table"><thead><tr><th>Crop</th><th>Current Price</th><th>Change</th><th>Trend</th></tr></thead><tbody><tr><td>Wheat</td><td>₹ 2,125 / Quintal</td><td class="trend-up">↑ 2.5%</td><td><i class="fa-solid fa-chart-line"></i></td></tr><tr><td>Rice</td><td>₹ 1,870 / Quintal</td><td class="trend-up">↑ 1.8%</td><td><i class="fa-solid fa-chart-line"></i></td></tr><tr><td>Maize</td><td>₹ 1,650 / Quintal</td><td class="trend-down">↓ 0.5%</td><td><i class="fa-solid fa-chart-line"></i></td></tr><tr><td>Soybean</td><td>₹ 4,320 / Quintal</td><td class="trend-up">↑ 3.2%</td><td><i class="fa-solid fa-chart-line"></i></td></tr></tbody></table></div>
+<div class="panel" data-aos="fade-up"><div class="panel-head"><h3>Recent Activity</h3><span class="chip">Today</span></div><div class="activity"><div class="row"><span>Disease detected in Field 2</span><strong>2 hours ago</strong></div><div class="row"><span>Irrigation completed in Field 4</span><strong>5 hours ago</strong></div><div class="row"><span>Fertilizer recommended for Field 1</span><strong>1 day ago</strong></div><div class="row"><span>Weather alert for heavy rain</span><strong>1 day ago</strong></div><a class="btn btn-secondary" style="justify-content:center" href="history.html">View All Activity</a></div></div>
+</section>
+<section class="tasks">
+<div class="panel" data-aos="fade-up"><div class="panel-head"><h3>Field Summary</h3><a class="btn btn-secondary" href="reports.html" style="padding:8px 12px">View Map</a></div><div class="field-view"><div class="map"></div></div></div>
+<div class="panel" data-aos="fade-up"><div class="panel-head"><h3>Upcoming Tasks</h3><span class="chip">Priority</span></div><div class="list"><div class="task"><div><strong>Irrigation for Field 3</strong><div style="font-size:12px;color:var(--muted)">27 July 2026</div></div><span class="tag high">High</span></div><div class="task"><div><strong>Fertilizer for Field 1</strong><div style="font-size:12px;color:var(--muted)">28 July 2026</div></div><span class="tag medium">Medium</span></div><div class="task"><div><strong>Pest Control in Field 5</strong><div style="font-size:12px;color:var(--muted)">30 July 2026</div></div><span class="tag low">Low</span></div><a class="btn btn-secondary" style="justify-content:center" href="reports.html">View All Tasks</a></div></div>
+</section>
+<section class="tasks"><div class="calendar panel" data-aos="fade-up">
+
+    <div class="month">
+
+        <button class="btn btn-secondary" id="prevMonth" style="padding:6px 10px">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <strong id="calendarTitle"></strong>
+
+        <button class="btn btn-secondary" id="nextMonth" style="padding:6px 10px">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+    </div>
+
+    <div class="days">
+        <div>Sun</div>
+        <div>Mon</div>
+        <div>Tue</div>
+        <div>Wed</div>
+        <div>Thu</div>
+        <div>Fri</div>
+        <div>Sat</div>
+    </div>
+
+    <div class="grid-days" id="calendarDays"></div>
+
+</div>
+<div class="panel" data-aos="fade-up"><div class="panel-head"><h3>Crop Trend</h3><span class="chip">This Month</span></div><div class="chart-box" style="height:260px"><canvas id="trendChart"></canvas></div></div>
+</section>
+<footer class="footer"><div>© 2026 AgriVision AI. All rights reserved.</div><div>Made with <i class="fa-solid fa-heart" style="color:#16a34a"></i> for Smart Farmers</div></footer>
+<button class="scroll-top" id="scrollTopBtn"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="modal" id="logoutModal"><div class="modal-card"><div class="modal-ico"><i class="fa-solid fa-right-from-bracket"></i></div><h2 style="margin:0 0 8px">Logout</h2><p style="margin:0;color:var(--muted)">Are you sure you want to logout from AgriVision AI?</p><div class="modal-actions"><button class="btn btn-secondary" id="cancelLogout">Cancel</button><button class="btn btn-primary" id="confirmLogout">Logout</button></div></div></div>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({duration:800,once:true,offset:60});
+const byId=id=>document.getElementById(id);
+const toast=byId('toast'),toastMessage=byId('toastMessage'),loader=byId('pageLoader'),sidebar=byId('sidebar'),menuBtn=byId('menuBtn'),scrollTopBtn=byId('scrollTopBtn'),notificationPanel=byId('notificationPanel'),notificationBtn=byId('notificationBtn'),closeNotification=byId('closeNotification'),logoutModal=byId('logoutModal'),cancelLogout=byId('cancelLogout'),confirmLogout=byId('confirmLogout'),searchInput=byId('searchInput');
+const showToast=(msg,type='success')=>{if(!toast||!toastMessage)return;toastMessage.textContent=msg;toast.style.background=type==='warning'?'#f59e0b':'#16a34a';toast.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)};
+window.addEventListener('load',()=>{setTimeout(()=>loader?.classList.add('hidden'),700);showToast('Dashboard loaded successfully')});
+menuBtn?.addEventListener('click',()=>sidebar?.classList.toggle('open'));
+notificationBtn?.addEventListener('click',e=>{e.stopPropagation();notificationPanel?.classList.add('active')});
+closeNotification?.addEventListener('click',()=>notificationPanel?.classList.remove('active'));
+document.addEventListener('click',e=>{if(notificationPanel&&notificationPanel.classList.contains('active')&&!notificationPanel.contains(e.target)&&e.target!==notificationBtn){notificationPanel.classList.remove('active')}});
+window.addEventListener('scroll',()=>{if(window.scrollY>260)scrollTopBtn?.classList.add('show');else scrollTopBtn?.classList.remove('show')});
+scrollTopBtn?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+logoutModal?.addEventListener('click',e=>{if(e.target===logoutModal)logoutModal.classList.remove('show')});
+cancelLogout?.addEventListener('click',()=>logoutModal?.classList.remove('show'));
+confirmLogout?.addEventListener('click',()=>{showToast('Logging out...');setTimeout(()=>location.href='login.html',900)});
+const greeting=document.getElementById('greetingText');const hour=new Date().getHours();if(greeting){greeting.textContent=hour<12?'Good Morning, Farmer! 👋':hour<18?'Good Afternoon, Farmer! ☀️':'Good Evening, Farmer! 🌙'}
+const searchables=[...document.querySelectorAll('.panel,.stat,.task,.item,.nav a')];searchInput?.addEventListener('input',()=>{const q=searchInput.value.trim().toLowerCase();searchables.forEach(el=>{el.style.display=el.textContent.toLowerCase().includes(q)?'':'none'})});
+new Chart(document.getElementById('healthChart'),{type:'doughnut',data:{labels:['Healthy','At Risk','Diseased'],datasets:[{data:[80,15,5],backgroundColor:['#16a34a','#f59e0b','#ef4444'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'72%',plugins:{legend:{position:'right'}}}});
+new Chart(document.getElementById('trendChart'),{type:'line',data:{labels:['1 May','6 May','11 May','16 May','21 May','26 May','31 May'],datasets:[{data:[22,42,61,48,69,56,84],borderColor:'#16a34a',backgroundColor:'rgba(22,163,74,.12)',fill:true,tension:.38,pointRadius:4,pointBackgroundColor:'#16a34a'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:100,grid:{color:'#eef2f7'}},x:{grid:{display:false}}}}});
+
+// =====================
+// Dynamic Calendar
+// =====================
+
+const calendarTitle = document.getElementById("calendarTitle");
+const calendarDays = document.getElementById("calendarDays");
+
+const prevMonth = document.getElementById("prevMonth");
+const nextMonth = document.getElementById("nextMonth");
+
+let currentDate = new Date();
+
+function renderCalendar() {
+
+    calendarDays.innerHTML = "";
+
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+
+    const monthNames = [
+        "January","February","March","April","May","June",
+        "July","August","September","October","November","December"
+    ];
+
+    calendarTitle.textContent = `${monthNames[month]} ${year}`;
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const totalDays = new Date(year, month + 1, 0).getDate();
+
+    const today = new Date();
+
+    // Empty boxes before first day
+    for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement("div");
+        empty.style.background = "transparent";
+        empty.style.pointerEvents = "none";
+        calendarDays.appendChild(empty);
+    }
+
+    // Dates
+    for (let day = 1; day <= totalDays; day++) {
+
+        const cell = document.createElement("div");
+        cell.textContent = day;
+
+        if (
+            day === today.getDate() &&
+            month === today.getMonth() &&
+            year === today.getFullYear()
+        ) {
+            cell.classList.add("active");
+        }
+
+        calendarDays.appendChild(cell);
+    }
+}
+
+prevMonth.onclick = () => {
+    currentDate.setMonth(currentDate.getMonth() - 1);
+    renderCalendar();
+};
+
+nextMonth.onclick = () => {
+    currentDate.setMonth(currentDate.getMonth() + 1);
+    renderCalendar();
+};
+
+renderCalendar();
+
+</script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,1620 @@
+/*==================================================
+    AGRIVISION AI
+    Weed Detection
+    weed.css
+    Section 1/5
+==================================================*/
+
+/*==============================
+GOOGLE FONT
+==============================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/*==============================
+RESET
+==============================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:#F4F8F5;
+
+    color:#1F2937;
+
+    min-height:100vh;
+
+}
+
+/*==============================
+MAIN PAGE
+==============================*/
+
+.weed-page{
+
+    max-width:1450px;
+
+    margin:auto;
+
+    padding:40px;
+
+}
+
+/*==============================
+HEADER
+==============================*/
+
+.page-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:35px;
+
+}
+
+.header-left h1{
+
+    font-size:34px;
+
+    color:#15803D;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+.header-left h1 i{
+
+    margin-right:10px;
+
+}
+
+.header-left p{
+
+    color:#6B7280;
+
+    max-width:650px;
+
+    line-height:1.8;
+
+}
+
+.back-btn{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:14px 26px;
+
+    border-radius:14px;
+
+    background:#16A34A;
+
+    color:#FFFFFF;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.back-btn:hover{
+
+    background:#15803D;
+
+    transform:translateY(-3px);
+
+}
+
+/*==============================
+GRID
+==============================*/
+
+.weed-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:30px;
+
+}
+
+/*==============================
+CARDS
+==============================*/
+
+.upload-card,
+.result-card{
+
+    background:#FFFFFF;
+
+    border-radius:22px;
+
+    padding:30px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+/*==============================
+CARD HEADER
+==============================*/
+
+.card-header{
+
+    margin-bottom:25px;
+
+}
+
+.card-header h2{
+
+    color:#15803D;
+
+    font-size:24px;
+
+    margin-bottom:8px;
+
+}
+
+.card-header p{
+
+    color:#6B7280;
+
+    line-height:1.7;
+
+    font-size:14px;
+
+}
+/*==================================================
+    AGRIVISION AI
+    Weed Detection
+    weed.css
+    Section 2/5
+==================================================*/
+
+/*==============================
+UPLOAD BOX
+==============================*/
+
+.upload-box{
+
+    width:100%;
+
+    height:360px;
+
+    border:3px dashed #22C55E;
+
+    border-radius:20px;
+
+    background:#F8FFFA;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+.upload-box:hover{
+
+    border-color:#15803D;
+
+    background:#F0FDF4;
+
+}
+
+.upload-box.dragging{
+
+    background:#DCFCE7;
+
+    border-color:#166534;
+
+    transform:scale(1.02);
+
+}
+
+/*==============================
+PLACEHOLDER
+==============================*/
+
+.image-placeholder{
+
+    text-align:center;
+
+    padding:20px;
+
+}
+
+.image-placeholder i{
+
+    font-size:70px;
+
+    color:#16A34A;
+
+    margin-bottom:20px;
+
+}
+
+.image-placeholder h3{
+
+    font-size:24px;
+
+    color:#111827;
+
+    margin-bottom:10px;
+
+}
+
+.image-placeholder p{
+
+    color:#6B7280;
+
+    font-size:15px;
+
+}
+
+/*==============================
+IMAGE PREVIEW
+==============================*/
+
+#previewImage{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:contain;
+
+    display:none;
+
+    border-radius:16px;
+
+}
+
+/*==============================
+UPLOAD BUTTONS
+==============================*/
+
+.upload-actions{
+
+    display:flex;
+
+    gap:18px;
+
+    margin-top:25px;
+
+}
+
+.primary-btn,
+.secondary-btn{
+
+    flex:1;
+
+    border:none;
+
+    border-radius:14px;
+
+    padding:15px;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.primary-btn{
+
+    background:#16A34A;
+
+    color:#FFFFFF;
+
+}
+
+.primary-btn:hover{
+
+    background:#15803D;
+
+    transform:translateY(-3px);
+
+}
+
+.secondary-btn{
+
+    background:#EEF2FF;
+
+    color:#1E40AF;
+
+}
+
+.secondary-btn:hover{
+
+    background:#DBEAFE;
+
+    transform:translateY(-3px);
+
+}
+
+/*==============================
+FILE INFORMATION
+==============================*/
+
+.file-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:18px;
+
+    margin-top:25px;
+
+}
+
+.file-card{
+
+    background:#F9FAFB;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:14px;
+
+    padding:18px;
+
+    text-align:center;
+
+}
+
+.file-card span{
+
+    display:block;
+
+    font-size:13px;
+
+    color:#6B7280;
+
+    margin-bottom:8px;
+
+}
+
+.file-card strong{
+
+    font-size:15px;
+
+    color:#111827;
+
+    word-break:break-word;
+
+}
+
+/*==============================
+ACTION BUTTONS
+==============================*/
+
+.action-buttons{
+
+    display:flex;
+
+    gap:18px;
+
+    margin-top:25px;
+
+}
+
+.analyze-btn,
+.reset-btn{
+
+    flex:1;
+
+    border:none;
+
+    border-radius:14px;
+
+    padding:16px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.analyze-btn{
+
+    background:linear-gradient(135deg,#16A34A,#22C55E);
+
+    color:#FFFFFF;
+
+    box-shadow:0 10px 25px rgba(22,163,74,.25);
+
+}
+
+.analyze-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 35px rgba(22,163,74,.35);
+
+}
+
+.reset-btn{
+
+    background:#EF4444;
+
+    color:#FFFFFF;
+
+}
+
+.reset-btn:hover{
+
+    background:#DC2626;
+
+    transform:translateY(-3px);
+
+}
+/*==================================================
+    AGRIVISION AI
+    Weed Detection
+    weed.css
+    Section 3/5
+==================================================*/
+
+/*==============================
+AI LOADER
+==============================*/
+
+.ai-loader{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:70px 20px;
+
+}
+
+.loader-circle{
+
+    width:80px;
+
+    height:80px;
+
+    border-radius:50%;
+
+    border:8px solid #DCFCE7;
+
+    border-top:8px solid #16A34A;
+
+    animation:loaderSpin 1s linear infinite;
+
+    margin-bottom:25px;
+
+}
+
+@keyframes loaderSpin{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+.ai-loader h3{
+
+    font-size:26px;
+
+    color:#15803D;
+
+    margin-bottom:10px;
+
+}
+
+.ai-loader p{
+
+    color:#6B7280;
+
+    line-height:1.7;
+
+}
+
+/*==============================
+PREDICTION CARD
+==============================*/
+
+.prediction-card{
+
+    animation:fadePrediction .6s ease;
+
+}
+
+@keyframes fadePrediction{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*==============================
+TOP RESULT
+==============================*/
+
+.prediction-top{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+    margin-bottom:30px;
+
+}
+
+.prediction-icon{
+
+    width:85px;
+
+    height:85px;
+
+    border-radius:20px;
+
+    background:linear-gradient(135deg,#16A34A,#22C55E);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:#FFFFFF;
+
+    font-size:36px;
+
+}
+
+.prediction-top h2{
+
+    font-size:28px;
+
+    color:#111827;
+
+    margin-bottom:5px;
+
+}
+
+.prediction-top p{
+
+    color:#6B7280;
+
+    font-size:15px;
+
+}
+
+/*==============================
+RESULT GRID
+==============================*/
+
+.result-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
+
+    margin-bottom:30px;
+
+}
+
+.result-box{
+
+    background:#F9FAFB;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:16px;
+
+    padding:20px;
+
+}
+
+.result-box span{
+
+    display:block;
+
+    font-size:13px;
+
+    color:#6B7280;
+
+    margin-bottom:8px;
+
+}
+
+.result-box strong{
+
+    font-size:18px;
+
+    color:#111827;
+
+    font-weight:700;
+
+}
+
+/*==============================
+CONFIDENCE BAR
+==============================*/
+
+.confidence-section{
+
+    margin-bottom:30px;
+
+}
+
+.confidence-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:12px;
+
+    font-weight:600;
+
+    color:#374151;
+
+}
+
+.progress-box{
+
+    width:100%;
+
+    height:12px;
+
+    background:#E5E7EB;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+}
+
+.progress{
+
+    width:0;
+
+    height:100%;
+
+    background:linear-gradient(90deg,#16A34A,#22C55E);
+
+    border-radius:50px;
+
+    transition:width .8s ease;
+
+}
+
+/*==============================
+STATUS COLORS
+==============================*/
+
+.badge-success{
+
+    background:#DCFCE7;
+
+    color:#166534;
+
+    padding:6px 12px;
+
+    border-radius:30px;
+
+}
+
+.badge-warning{
+
+    background:#FEF3C7;
+
+    color:#92400E;
+
+    padding:6px 12px;
+
+    border-radius:30px;
+
+}
+
+.badge-danger{
+
+    background:#FEE2E2;
+
+    color:#991B1B;
+
+    padding:6px 12px;
+
+    border-radius:30px;
+
+}
+
+.badge-info{
+
+    background:#DBEAFE;
+
+    color:#1D4ED8;
+
+    padding:6px 12px;
+
+    border-radius:30px;
+
+}
+
+/*==============================
+DOWNLOAD BUTTON
+==============================*/
+
+.prediction-buttons{
+
+    margin-top:25px;
+
+}
+
+.download-btn{
+
+    width:100%;
+
+    border:none;
+
+    border-radius:14px;
+
+    padding:16px;
+
+    background:#2563EB;
+
+    color:#FFFFFF;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    transition:.35s;
+
+}
+
+.download-btn:hover{
+
+    background:#1D4ED8;
+
+    transform:translateY(-3px);
+
+}
+/*==================================================
+    AGRIVISION AI
+    Weed Detection
+    weed.css
+    Section 4/5
+==================================================*/
+
+/*==============================
+    INFORMATION SECTION
+==============================*/
+
+.info-section{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:25px;
+
+    margin-top:35px;
+
+}
+
+.info-card{
+
+    background:#FFFFFF;
+
+    border-radius:20px;
+
+    padding:28px;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.08);
+
+    border:1px solid #E5E7EB;
+
+    transition:.35s;
+
+}
+
+.info-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 20px 45px rgba(0,0,0,.12);
+
+}
+
+/*==============================
+    INFORMATION GRID
+==============================*/
+
+.info-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr;
+
+    gap:18px;
+
+}
+
+.info-item{
+
+    background:#F9FAFB;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:14px;
+
+    padding:16px;
+
+}
+
+.info-item h4{
+
+    color:#16A34A;
+
+    font-size:14px;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+
+}
+
+.info-item p{
+
+    color:#111827;
+
+    font-size:15px;
+
+    line-height:1.7;
+
+}
+
+/*==============================
+    HERBICIDE BOX
+==============================*/
+
+.medicine-box{
+
+    background:#F0FDF4;
+
+    border:2px solid #BBF7D0;
+
+    border-radius:16px;
+
+    padding:22px;
+
+}
+
+.medicine-box h3{
+
+    color:#15803D;
+
+    font-size:22px;
+
+    margin-bottom:12px;
+
+}
+
+.medicine-box p{
+
+    color:#374151;
+
+    line-height:1.8;
+
+}
+
+/*==============================
+    TREATMENT BOX
+==============================*/
+
+.treatment-box{
+
+    background:#EFF6FF;
+
+    border:2px solid #BFDBFE;
+
+    border-radius:16px;
+
+    padding:22px;
+
+}
+
+.treatment-box p{
+
+    color:#374151;
+
+    line-height:1.9;
+
+}
+
+/*==============================
+    PREVENTION SECTION
+==============================*/
+
+.prevention-section{
+
+    margin-top:40px;
+
+}
+
+.tips-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:22px;
+
+    margin-top:25px;
+
+}
+
+.tip-card{
+
+    background:#FFFFFF;
+
+    border-radius:20px;
+
+    padding:28px 20px;
+
+    text-align:center;
+
+    border:1px solid #E5E7EB;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.06);
+
+    transition:.35s;
+
+}
+
+.tip-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 40px rgba(0,0,0,.12);
+
+}
+
+.tip-card i{
+
+    width:70px;
+
+    height:70px;
+
+    margin:0 auto 18px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#16A34A,#22C55E);
+
+    color:#FFFFFF;
+
+    font-size:28px;
+
+}
+
+.tip-card h3{
+
+    color:#15803D;
+
+    font-size:18px;
+
+    margin-bottom:10px;
+
+}
+
+.tip-card p{
+
+    color:#6B7280;
+
+    font-size:14px;
+
+    line-height:1.7;
+
+}
+
+/*==============================
+    HISTORY
+==============================*/
+
+.history-section{
+
+    margin-top:45px;
+
+}
+
+.history-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+.history-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:#FFFFFF;
+
+    padding:18px 20px;
+
+    border-radius:16px;
+
+    border:1px solid #E5E7EB;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+
+}
+
+.history-left h4{
+
+    color:#111827;
+
+    margin-bottom:5px;
+
+}
+
+.history-left p{
+
+    color:#6B7280;
+
+    font-size:13px;
+
+}
+
+.history-right{
+
+    background:#DCFCE7;
+
+    color:#15803D;
+
+    font-weight:700;
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+}
+
+.history-empty{
+
+    text-align:center;
+
+    padding:35px;
+
+    color:#9CA3AF;
+
+}
+
+.history-empty i{
+
+    font-size:38px;
+
+    margin-bottom:12px;
+
+}
+/*==================================================
+    AGRIVISION AI
+    Weed Detection
+    weed.css
+    Section 5/5
+==================================================*/
+
+/*==============================
+    AI INSIGHTS
+==============================*/
+
+.insights-section{
+
+    margin-top:45px;
+
+}
+
+.insight-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:24px;
+
+    margin-top:25px;
+
+}
+
+.insight-card{
+
+    background:#FFFFFF;
+
+    border-radius:20px;
+
+    padding:28px;
+
+    border:1px solid #E5E7EB;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.06);
+
+    transition:.35s;
+
+}
+
+.insight-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 40px rgba(0,0,0,.12);
+
+}
+
+.insight-icon{
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#16A34A,#22C55E);
+
+    color:#FFFFFF;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:26px;
+
+    margin-bottom:18px;
+
+}
+
+.insight-card h3{
+
+    color:#15803D;
+
+    font-size:20px;
+
+    margin-bottom:12px;
+
+}
+
+.insight-card p{
+
+    color:#6B7280;
+
+    line-height:1.8;
+
+    font-size:14px;
+
+}
+
+/*==============================
+    FOOTER
+==============================*/
+
+.page-footer{
+
+    margin-top:50px;
+
+    padding:25px;
+
+    text-align:center;
+
+    color:#6B7280;
+
+    border-top:1px solid #E5E7EB;
+
+    font-size:14px;
+
+}
+
+/*==============================
+    TOAST
+==============================*/
+
+.toast{
+
+    position:fixed;
+
+    top:25px;
+
+    right:25px;
+
+    background:#16A34A;
+
+    color:#FFFFFF;
+
+    padding:16px 22px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.18);
+
+    z-index:9999;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:translateY(-20px);
+
+    transition:.35s;
+
+}
+
+.toast.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateY(0);
+
+}
+
+/*==============================
+    PAGE LOADER
+==============================*/
+
+.page-loader{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(255,255,255,.95);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:20px;
+
+    z-index:99999;
+
+}
+
+.page-loader h3{
+
+    color:#15803D;
+
+    font-size:26px;
+
+}
+
+.page-loader p{
+
+    color:#6B7280;
+
+}
+
+/*==============================
+    RESPONSIVE
+==============================*/
+
+@media(max-width:1200px){
+
+    .weed-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .info-section{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .tips-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .insight-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .weed-page{
+
+        padding:20px;
+
+    }
+
+    .page-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:20px;
+
+    }
+
+    .upload-actions,
+    .action-buttons{
+
+        flex-direction:column;
+
+    }
+
+    .file-grid,
+    .result-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .tips-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .prediction-top{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .header-left h1{
+
+        font-size:28px;
+
+    }
+
+    .card-header h2{
+
+        font-size:22px;
+
+    }
+
+    .upload-box{
+
+        height:280px;
+
+    }
+
+    .image-placeholder i{
+
+        font-size:55px;
+
+    }
+
+    .image-placeholder h3{
+
+        font-size:20px;
+
+    }
+
+}
+
+/*==============================
+    UTILITIES
+==============================*/
+
+.hidden{
+
+    display:none !important;
+
+}
+
+.text-center{
+
+    text-align:center;
+
+}
+
+.mt-20{
+
+    margin-top:20px;
+
+}
+
+.mb-20{
+
+    margin-bottom:20px;
+
+}
+
+.w-100{
+
+    width:100%;
+
+}
+
+.fade-in{
+
+    animation:fadeIn .5s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*==============================
+    SCROLLBAR
+==============================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#ECFDF5;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#16A34A;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#15803D;
+
+}
+
+/*==================================================
+    END OF weed.css
+==================================================*/

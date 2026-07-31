@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>AgriVision | Fruit Detection</title>
+
+<!-- Google Font -->
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<!-- Font Awesome -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+<!-- CSS -->
+
+<link rel="stylesheet"
+href="css/fruit.css">
+
+</head>
+
+<body>
+
+<div class="fruit-page">
+
+<!--==============================
+PAGE HEADER
+===============================-->
+
+<header class="page-header">
+
+<div class="header-left">
+
+<h1>
+
+<i class="fa-solid fa-apple-whole"></i>
+
+AI Fruit Detection
+
+</h1>
+
+<p>
+
+Upload a fruit image to identify its name,
+freshness,
+quality,
+confidence score,
+nutrition information and AI recommendations.
+
+</p>
+
+</div>
+
+<div class="header-right">
+
+<a
+href="dashboard.html"
+class="back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back Dashboard
+
+</a>
+
+</div>
+
+</header>
+
+<!--==============================
+MAIN GRID
+===============================-->
+
+<div class="fruit-grid">
+
+<!--==============================
+UPLOAD CARD
+===============================-->
+
+<div class="upload-card">
+
+<div class="card-header">
+
+<h2>
+
+Upload Fruit Image
+
+</h2>
+
+<p>
+
+Supported:
+
+JPG,
+PNG,
+JPEG
+
+Maximum:
+
+10 MB
+
+</p>
+
+</div>
+
+<div
+class="upload-box"
+id="uploadBox">
+
+<input
+
+type="file"
+
+id="imageInput"
+
+accept="image/*"
+
+hidden>
+
+<div class="image-placeholder">
+
+<i class="fa-solid fa-cloud-arrow-up"></i>
+
+<h3>
+
+Drop Image Here
+
+</h3>
+
+<p>
+
+or click to browse
+
+</p>
+
+</div>
+
+<img
+
+id="previewImage"
+
+alt="Preview">
+
+</div>
+
+<div class="upload-actions">
+
+<button
+
+class="primary-btn"
+
+id="browseBtn">
+
+<i class="fa-solid fa-folder-open"></i>
+
+Browse
+
+</button>
+
+<button
+
+class="secondary-btn"
+
+id="cameraBtn">
+
+<i class="fa-solid fa-camera"></i>
+
+Camera
+
+</button>
+
+</div>
+
+<div class="file-grid">
+
+<div class="file-card">
+
+<span>
+
+File Name
+
+</span>
+
+<strong id="fileName">
+
+No File
+
+</strong>
+
+</div>
+
+<div class="file-card">
+
+<span>
+
+Size
+
+</span>
+
+<strong id="fileSize">
+
+0 MB
+
+</strong>
+
+</div>
+
+<div class="file-card">
+
+<span>
+
+Type
+
+</span>
+
+<strong id="fileType">
+
+-
+
+</strong>
+
+</div>
+
+</div>
+
+<div class="action-buttons">
+
+<button
+
+class="analyze-btn"
+
+id="analyzeBtn">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Analyze Image
+
+</button>
+
+<button
+
+class="reset-btn"
+
+id="resetBtn">
+
+<i class="fa-solid fa-rotate-right"></i>
+
+Reset
+
+</button>
+
+</div>
+
+</div>
+
+<!--==============================
+RESULT CARD
+===============================-->
+
+<div class="result-card">
+
+<div class="card-header">
+
+<h2>
+
+AI Detection Result
+
+</h2>
+
+<p>
+
+AI identified fruit details
+
+</p>
+
+</div>
+
+<!-- AI Loader -->
+
+<div class="ai-loader hidden" id="aiLoader">
+
+<div class="loader-circle"></div>
+
+<h3>
+
+Analyzing Image...
+
+</h3>
+
+<p>
+
+AI is identifying the fruit and checking quality.
+
+</p>
+
+</div>
+
+<!-- Prediction -->
+
+<div class="prediction-card hidden" id="predictionCard">
+
+<div class="prediction-top">
+
+<div class="prediction-icon">
+
+<i class="fa-solid fa-apple-whole"></i>
+
+</div>
+
+<div>
+
+<h2 id="fruitName">
+
+Unknown Fruit
+
+</h2>
+
+<p id="fruitScientific">
+
+Scientific Name
+
+</p>
+
+</div>
+
+</div>
+
+<!-- Result Grid -->
+
+<div class="result-grid">
+
+<div class="result-box">
+
+<span>Confidence</span>
+
+<strong id="confidenceValue">
+
+0%
+
+</strong>
+
+</div>
+
+<div class="result-box">
+
+<span>Freshness</span>
+
+<strong id="freshnessValue">
+
+Fresh
+
+</strong>
+
+</div>
+
+<div class="result-box">
+
+<span>Quality</span>
+
+<strong id="qualityValue">
+
+A Grade
+
+</strong>
+
+</div>
+
+<div class="result-box">
+
+<span>Category</span>
+
+<strong id="categoryValue">
+
+Fruit
+
+</strong>
+
+</div>
+
+</div>
+<!-- Confidence -->
+
+<div class="confidence-section">
+
+<div class="confidence-header">
+
+<span>
+
+Detection Confidence
+
+</span>
+
+<span id="confidencePercent">
+
+0%
+
+</span>
+
+</div>
+
+<div class="progress-box">
+
+<div
+
+class="progress"
+
+id="confidenceBar">
+
+</div>
+
+</div>
+
+</div>
+
+<div class="prediction-buttons">
+
+<button
+
+class="download-btn"
+
+id="downloadBtn">
+
+<i class="fa-solid fa-download"></i>
+
+Download Report
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!--==============================
+DETAILS SECTION
+===============================-->
+
+<section class="info-section">
+
+<div class="info-card">
+
+<h2>
+
+Fruit Details
+
+</h2>
+
+<div class="info-grid">
+
+<div class="info-item">
+
+<h4>
+
+Fruit
+
+</h4>
+
+<p id="detailName">
+
+Unknown
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Scientific Name
+
+</h4>
+
+<p id="detailScientific">
+
+-
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Freshness
+
+</h4>
+
+<p id="detailFreshness">
+
+-
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Confidence
+
+</h4>
+
+<p id="detailConfidence">
+
+0%
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!--==============================
+NUTRITION & STORAGE
+===============================-->
+
+<div class="info-card">
+
+<h2>
+
+Nutrition Information
+
+</h2>
+
+<div class="nutrition-box">
+
+<div class="nutrition-item">
+
+<span>Calories</span>
+
+<strong id="caloriesValue">
+
+0 kcal
+
+</strong>
+
+</div>
+
+<div class="nutrition-item">
+
+<span>Protein</span>
+
+<strong id="proteinValue">
+
+0 g
+
+</strong>
+
+</div>
+
+<div class="nutrition-item">
+
+<span>Fiber</span>
+
+<strong id="fiberValue">
+
+0 g
+
+</strong>
+
+</div>
+
+<div class="nutrition-item">
+
+<span>Vitamin</span>
+
+<strong id="vitaminValue">
+
+-
+
+</strong>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info-card">
+
+<h2>
+
+Storage Recommendation
+
+</h2>
+
+<div class="storage-box">
+
+<h3 id="storageTitle">
+
+No Recommendation
+
+</h3>
+
+<p id="storageText">
+
+Upload a fruit image to receive AI storage recommendations and shelf-life information.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==============================
+BENEFITS SECTION
+===============================-->
+
+<section class="benefits-section">
+
+<div class="card-header">
+
+<h2>
+
+Health Benefits
+
+</h2>
+
+<p>
+
+AI-generated nutrition and health recommendations.
+
+</p>
+
+</div>
+
+<div class="benefits-grid">
+
+<div class="benefit-card">
+
+<i class="fa-solid fa-heart-pulse"></i>
+
+<h3>
+
+Heart Health
+
+</h3>
+
+<p>
+
+Supports cardiovascular health with natural nutrients.
+
+</p>
+
+</div>
+
+<div class="benefit-card">
+
+<i class="fa-solid fa-shield-heart"></i>
+
+<h3>
+
+Immunity
+
+</h3>
+
+<p>
+
+Rich in vitamins and antioxidants that improve immunity.
+
+</p>
+
+</div>
+
+<div class="benefit-card">
+
+<i class="fa-solid fa-dumbbell"></i>
+
+<h3>
+
+Fitness
+
+</h3>
+
+<p>
+
+Provides dietary fiber and essential minerals for daily fitness.
+
+</p>
+
+</div>
+
+<div class="benefit-card">
+
+<i class="fa-solid fa-seedling"></i>
+
+<h3>
+
+Healthy Diet
+
+</h3>
+
+<p>
+
+Recommended for a balanced and nutritious daily meal.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+<!--==============================
+RECENT DETECTION HISTORY
+===============================-->
+
+<section class="history-section">
+
+<div class="card-header">
+
+<h2>
+
+Recent Detection History
+
+</h2>
+
+<p>
+
+Your latest fruit detection results.
+
+</p>
+
+</div>
+
+<div class="history-list" id="historyList">
+
+<div class="history-empty">
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+<p>
+
+No detection history available.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==============================
+AI INSIGHTS
+===============================-->
+
+<section class="insights-section">
+
+<div class="card-header">
+
+<h2>
+
+AI Insights
+
+</h2>
+
+<p>
+
+Smart analysis generated after fruit detection.
+
+</p>
+
+</div>
+
+<div class="insight-grid">
+
+<div class="insight-card">
+
+<div class="insight-icon">
+
+<i class="fa-solid fa-lightbulb"></i>
+
+</div>
+
+<h3>
+
+Freshness Analysis
+
+</h3>
+
+<p id="freshnessInsight">
+
+Upload an image to receive freshness analysis.
+
+</p>
+
+</div>
+
+<div class="insight-card">
+
+<div class="insight-icon">
+
+<i class="fa-solid fa-chart-line"></i>
+
+</div>
+
+<h3>
+
+Quality Analysis
+
+</h3>
+
+<p id="qualityInsight">
+
+AI will evaluate the quality and grading of the fruit.
+
+</p>
+
+</div>
+
+<div class="insight-card">
+
+<div class="insight-icon">
+
+<i class="fa-solid fa-robot"></i>
+
+</div>
+
+<h3>
+
+AI Recommendation
+
+</h3>
+
+<p id="aiRecommendation">
+
+Recommendations for storage and consumption will appear here.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==============================
+FOOTER
+===============================-->
+
+<footer class="page-footer">
+
+<p>
+
+© 2026 AgriVision AI • Fruit Detection System
+
+</p>
+
+</footer>
+
+<!--==============================
+TOAST NOTIFICATION
+===============================-->
+
+<div
+id="toast"
+class="toast hidden">
+
+<span id="toastMessage">
+
+Success
+
+</span>
+
+</div>
+
+<!--==============================
+PAGE LOADER
+===============================-->
+
+<div
+id="pageLoader"
+class="page-loader hidden">
+
+<div class="loader-circle"></div>
+
+<h3>
+
+Processing...
+
+</h3>
+
+<p>
+
+Please wait while AI analyzes your fruit.
+
+</p>
+
+</div>
+
+</div>
+
+<!--==============================
+JAVASCRIPT
+===============================-->
+
+<script src="js/fruit.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>AgriVision | Crop Recommendation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+<link rel="stylesheet"
+href="css/crop.css">
+
+</head>
+
+<body>
+
+<div class="crop-page">
+
+<!--==============================
+HEADER
+===============================-->
+
+<header class="page-header">
+
+<div class="header-left">
+
+<h1>
+
+<i class="fa-solid fa-seedling"></i>
+
+AI Crop Recommendation
+
+</h1>
+
+<p>
+
+Enter soil and weather parameters to receive the most suitable crop recommendation powered by AI.
+
+</p>
+
+</div>
+
+<div class="header-right">
+
+<a href="dashboard.html" class="back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back Dashboard
+
+</a>
+
+</div>
+
+</header>
+
+<!--==============================
+MAIN GRID
+===============================-->
+
+<div class="crop-grid">
+
+<!--==============================
+INPUT CARD
+===============================-->
+
+<div class="input-card">
+
+<div class="card-header">
+
+<h2>
+
+Crop Parameters
+
+</h2>
+
+<p>
+
+Fill all required details for AI prediction.
+
+</p>
+
+</div>
+
+<form id="cropForm">
+
+<div class="input-group">
+
+<label>
+
+Nitrogen (N)
+
+</label>
+
+<input
+
+type="number"
+
+id="nitrogen"
+
+placeholder="0 - 140"
+
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Phosphorus (P)
+
+</label>
+
+<input
+
+type="number"
+
+id="phosphorus"
+
+placeholder="0 - 145"
+
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Potassium (K)
+
+</label>
+
+<input
+
+type="number"
+
+id="potassium"
+
+placeholder="0 - 205"
+
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Temperature (°C)
+
+</label>
+
+<input
+
+type="number"
+
+id="temperature"
+
+placeholder="25"
+
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Humidity (%)
+
+</label>
+
+<input
+
+type="number"
+
+id="humidity"
+
+placeholder="60"
+
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Soil pH
+
+</label>
+
+<input
+
+type="number"
+
+step="0.1"
+
+id="ph"
+
+placeholder="6.5"
+
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Rainfall (mm)
+
+</label>
+
+<input
+
+type="number"
+
+id="rainfall"
+
+placeholder="120"
+
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Soil Type
+
+</label>
+
+<select id="soilType">
+
+<option>Loamy</option>
+
+<option>Clay</option>
+
+<option>Sandy</option>
+
+<option>Black</option>
+
+<option>Red</option>
+
+<option>Alluvial</option>
+
+</select>
+
+</div>
+
+<div class="action-buttons">
+
+<button
+type="submit"
+class="recommend-btn">
+
+<i class="fa-solid fa-wand-magic-sparkles"></i>
+
+Recommend Crop
+
+</button>
+
+<button
+type="reset"
+id="resetBtn"
+class="reset-btn">
+
+<i class="fa-solid fa-rotate-right"></i>
+
+Reset
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+<!--==============================
+RESULT CARD
+===============================-->
+
+<div class="result-card">
+
+<div class="card-header">
+
+<h2>
+
+AI Recommendation Result
+
+</h2>
+
+<p>
+
+AI analyzes your soil and weather conditions to recommend the best crop.
+
+</p>
+
+</div>
+
+<!-- AI Loader -->
+
+<div class="ai-loader hidden" id="aiLoader">
+
+<div class="loader-circle"></div>
+
+<h3>
+
+Analyzing Parameters...
+
+</h3>
+
+<p>
+
+AI is evaluating NPK values, weather and soil conditions.
+
+</p>
+
+</div>
+
+<!-- Prediction -->
+
+<div class="prediction-card hidden" id="predictionCard">
+
+<div class="prediction-top">
+
+<div class="prediction-icon">
+
+<i class="fa-solid fa-seedling"></i>
+
+</div>
+
+<div>
+
+<h2 id="cropName">
+
+Recommended Crop
+
+</h2>
+
+<p id="cropScientific">
+
+Scientific Name
+
+</p>
+
+</div>
+
+</div>
+
+<!-- Result Grid -->
+
+<div class="result-grid">
+
+<div class="result-box">
+
+<span>Suitability</span>
+
+<strong id="suitabilityValue">
+
+0%
+
+</strong>
+
+</div>
+
+<div class="result-box">
+
+<span>Expected Yield</span>
+
+<strong id="yieldValue">
+
+0 Ton/Ha
+
+</strong>
+
+</div>
+
+<div class="result-box">
+
+<span>Water Need</span>
+
+<strong id="waterValue">
+
+Low
+
+</strong>
+
+</div>
+
+<div class="result-box">
+
+<span>Season</span>
+
+<strong id="seasonValue">
+
+Unknown
+
+</strong>
+
+</div>
+
+</div>
+
+<!-- Suitability Progress -->
+
+<div class="confidence-section">
+
+<div class="confidence-header">
+
+<span>
+
+Crop Suitability Score
+
+</span>
+
+<span id="confidencePercent">
+
+0%
+
+</span>
+
+</div>
+
+<div class="progress-box">
+
+<div
+
+class="progress"
+
+id="confidenceBar">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Download -->
+
+<div class="prediction-buttons">
+
+<button
+
+class="download-btn"
+
+id="downloadBtn">
+
+<i class="fa-solid fa-download"></i>
+
+Download Report
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!--==============================
+CROP DETAILS
+===============================-->
+
+<section class="info-section">
+
+<div class="info-card">
+
+<h2>
+
+Recommended Crop Details
+
+</h2>
+
+<div class="info-grid">
+
+<div class="info-item">
+
+<h4>
+
+Crop Name
+
+</h4>
+
+<p id="detailCrop">
+
+Unknown
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Scientific Name
+
+</h4>
+
+<p id="detailScientific">
+
+-
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Growing Season
+
+</h4>
+
+<p id="detailSeason">
+
+Unknown
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Expected Yield
+
+</h4>
+
+<p id="detailYield">
+
+0 Ton/Ha
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+<!--==============================
+FERTILIZER & IRRIGATION
+===============================-->
+
+<div class="info-card">
+
+<h2>
+
+Fertilizer Recommendation
+
+</h2>
+
+<div class="treatment-box">
+
+<h3 id="fertilizerTitle">
+
+Balanced Fertilizer
+
+</h3>
+
+<p id="fertilizerText">
+
+AI fertilizer recommendation will appear after crop prediction.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="info-card">
+
+<h2>
+
+Irrigation Advice
+
+</h2>
+
+<div class="prevention-box">
+
+<ul id="irrigationList">
+
+<li>💧 Maintain proper soil moisture.</li>
+
+<li>🌱 Avoid overwatering.</li>
+
+<li>☀ Irrigate during early morning or evening.</li>
+
+<li>📅 Follow crop-specific irrigation schedule.</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==============================
+AI INSIGHTS
+===============================-->
+
+<section class="insights-section">
+
+<div class="card-header">
+
+<h2>
+
+AI Farming Insights
+
+</h2>
+
+<p>
+
+Smart recommendations generated using soil and weather analysis.
+
+</p>
+
+</div>
+
+<div class="insight-grid">
+
+<div class="insight-card">
+
+<div class="insight-icon">
+
+<i class="fa-solid fa-seedling"></i>
+
+</div>
+
+<h3>
+
+Best Crop
+
+</h3>
+
+<p id="cropInsight">
+
+AI recommended crop will appear here.
+
+</p>
+
+</div>
+
+<div class="insight-card">
+
+<div class="insight-icon">
+
+<i class="fa-solid fa-cloud-rain"></i>
+
+</div>
+
+<h3>
+
+Climate Analysis
+
+</h3>
+
+<p id="climateInsight">
+
+Climate suitability will appear here.
+
+</p>
+
+</div>
+
+<div class="insight-card">
+
+<div class="insight-icon">
+
+<i class="fa-solid fa-leaf"></i>
+
+</div>
+
+<h3>
+
+AI Recommendation
+
+</h3>
+
+<p id="aiRecommendation">
+
+Smart farming recommendation will appear here.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==============================
+SUITABILITY SCORE
+===============================-->
+
+<section class="health-section">
+
+<div class="health-card">
+
+<div class="health-icon">
+
+<i class="fa-solid fa-chart-line"></i>
+
+</div>
+
+<div>
+
+<h2>
+
+Crop Suitability Score
+
+</h2>
+
+<h1 id="healthScore">
+
+100%
+
+</h1>
+
+<p>
+
+Calculated using NPK values, pH, weather and soil conditions.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+<!--==============================
+RECOMMENDATION HISTORY
+===============================-->
+
+<section class="history-section">
+
+<div class="card-header">
+
+<h2>
+
+Recent Recommendations
+
+</h2>
+
+<p>
+
+Your latest AI crop recommendation history.
+
+</p>
+
+</div>
+
+<div class="history-list" id="historyList">
+
+<div class="history-empty">
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+<p>
+
+No recommendation history available.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==============================
+SOIL SUITABILITY GUIDE
+===============================-->
+
+<section class="severity-section">
+
+<div class="card-header">
+
+<h2>
+
+Soil Suitability Guide
+
+</h2>
+
+<p>
+
+Understand crop suitability based on soil conditions.
+
+</p>
+
+</div>
+
+<div class="severity-grid">
+
+<div class="severity-card low">
+
+<h3>
+
+🟢 Excellent
+
+</h3>
+
+<p>
+
+Ideal soil and climate conditions. Highest crop productivity expected.
+
+</p>
+
+</div>
+
+<div class="severity-card medium">
+
+<h3>
+
+🟡 Moderate
+
+</h3>
+
+<p>
+
+Crop can grow successfully with proper fertilizer and irrigation management.
+
+</p>
+
+</div>
+
+<div class="severity-card high">
+
+<h3>
+
+🔴 Poor
+
+</h3>
+
+<p>
+
+Unsuitable conditions. Soil improvement and nutrient correction are recommended.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==============================
+AI SUMMARY
+===============================-->
+
+<section class="summary-section">
+
+<div class="summary-card">
+
+<h2>
+
+AI Farming Summary
+
+</h2>
+
+<p id="summaryText">
+
+Enter soil nutrients and weather conditions to receive a complete AI-generated crop recommendation, fertilizer advice, irrigation guidance, and farming suggestions.
+
+</p>
+
+</div>
+
+</section>
+
+<!--==============================
+FOOTER
+===============================-->
+
+<footer class="page-footer">
+
+<p>
+
+© 2026 AgriVision AI • Smart Crop Recommendation System
+
+</p>
+
+</footer>
+<!--==============================
+TOAST NOTIFICATION
+===============================-->
+
+<div
+id="toast"
+class="toast hidden">
+
+<span id="toastMessage">
+
+Success
+
+</span>
+
+</div>
+
+<!--==============================
+PAGE LOADER
+===============================-->
+
+<div
+id="pageLoader"
+class="page-loader hidden">
+
+<div class="loader-circle"></div>
+
+<h3>
+
+Processing...
+
+</h3>
+
+<p>
+
+Please wait while AI analyzes your soil and weather parameters.
+
+</p>
+
+</div>
+
+</div>
+
+<!--==============================
+JAVASCRIPT
+===============================-->
+
+<script src="js/crop.js"></script>
+
+</body>
+
+</html>

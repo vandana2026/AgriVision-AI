@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>AgriVision | Weather Forecast</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+<link rel="stylesheet"
+href="css/weather.css">
+
+</head>
+
+<body>
+
+<div class="weather-page">
+
+<!--==============================
+HEADER
+===============================-->
+
+<header class="page-header">
+
+<div class="header-left">
+
+<h1>
+
+<i class="fa-solid fa-cloud-sun"></i>
+
+AI Weather Forecast
+
+</h1>
+
+<p>
+
+Get real-time weather updates, 7-day forecast and AI farming recommendations.
+
+</p>
+
+</div>
+
+<div class="header-right">
+
+<a
+href="dashboard.html"
+class="back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back Dashboard
+
+</a>
+
+</div>
+
+</header>
+
+<!--==============================
+SEARCH CARD
+===============================-->
+
+<div class="weather-grid">
+
+<div class="search-card">
+
+<div class="card-header">
+
+<h2>
+
+Search Location
+
+</h2>
+
+<p>
+
+Enter your city name to get live weather information.
+
+</p>
+
+</div>
+
+<div class="search-box">
+
+<input
+
+type="text"
+
+id="cityInput"
+
+placeholder="Enter City Name">
+
+<button
+
+id="searchBtn"
+
+class="search-btn">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Search
+
+</button>
+
+</div>
+
+<button
+
+id="locationBtn"
+
+class="location-btn">
+
+<i class="fa-solid fa-location-crosshairs"></i>
+
+Use Current Location
+
+</button>
+
+</div>
+<!--==============================
+CURRENT WEATHER CARD
+===============================-->
+
+<div class="weather-card">
+
+<div class="card-header">
+
+<h2>
+
+Current Weather
+
+</h2>
+
+<p>
+
+Real-time weather conditions for your selected location.
+
+</p>
+
+</div>
+
+<!-- Loader -->
+
+<div class="ai-loader hidden" id="aiLoader">
+
+<div class="loader-circle"></div>
+
+<h3>
+
+Fetching Weather...
+
+</h3>
+
+<p>
+
+Please wait while AgriVision AI retrieves the latest weather data.
+
+</p>
+
+</div>
+
+<!-- Weather Result -->
+
+<div class="weather-result hidden" id="weatherResult">
+
+<div class="weather-top">
+
+<div class="weather-icon">
+
+<i id="weatherIcon" class="fa-solid fa-sun"></i>
+
+</div>
+
+<div>
+
+<h2 id="cityName">
+
+Satna
+
+</h2>
+
+<p id="weatherCondition">
+
+Sunny
+
+</p>
+
+</div>
+
+</div>
+
+<div class="temperature-box">
+
+<h1 id="temperature">
+
+32°C
+
+</h1>
+
+<p id="feelsLike">
+
+Feels Like 35°C
+
+</p>
+
+</div>
+
+<div class="weather-grid-info">
+
+<div class="weather-item">
+
+<span>Humidity</span>
+
+<strong id="humidity">
+
+60%
+
+</strong>
+
+</div>
+
+<div class="weather-item">
+
+<span>Wind Speed</span>
+
+<strong id="wind">
+
+12 km/h
+
+</strong>
+
+</div>
+
+<div class="weather-item">
+
+<span>Rain Chance</span>
+
+<strong id="rain">
+
+20%
+
+</strong>
+
+</div>
+
+<div class="weather-item">
+
+<span>UV Index</span>
+
+<strong id="uvIndex">
+
+5
+
+</strong>
+
+</div>
+
+<div class="weather-item">
+
+<span>Sunrise</span>
+
+<strong id="sunrise">
+
+05:45 AM
+
+</strong>
+
+</div>
+
+<div class="weather-item">
+
+<span>Sunset</span>
+
+<strong id="sunset">
+
+06:58 PM
+
+</strong>
+
+</div>
+
+</div>
+
+<div class="weather-actions">
+
+<button
+
+id="downloadBtn"
+
+class="download-btn">
+
+<i class="fa-solid fa-download"></i>
+
+Download Report
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!--==============================
+7 DAY FORECAST
+===============================-->
+
+<section class="forecast-section">
+
+<div class="card-header">
+
+<h2>
+
+7-Day Forecast
+
+</h2>
+
+<p>
+
+Upcoming weather prediction for better farming decisions.
+
+</p>
+
+</div>
+
+<div class="forecast-grid" id="forecastGrid">
+
+<!-- JS will generate forecast cards -->
+
+</div>
+
+</section>
+<!--==============================
+AI WEATHER INSIGHTS
+===============================-->
+
+<section class="insights-section">
+
+<div class="card-header">
+
+<h2>
+
+AI Weather Insights
+
+</h2>
+
+<p>
+
+Smart farming recommendations based on current weather conditions.
+
+</p>
+
+</div>
+
+<div class="insight-grid">
+
+<div class="insight-card">
+
+<div class="insight-icon">
+
+<i class="fa-solid fa-seedling"></i>
+
+</div>
+
+<h3>
+
+Crop Advice
+
+</h3>
+
+<p id="cropAdvice">
+
+AI will recommend suitable farming activities based on weather.
+
+</p>
+
+</div>
+
+<div class="insight-card">
+
+<div class="insight-icon">
+
+<i class="fa-solid fa-cloud-rain"></i>
+
+</div>
+
+<h3>
+
+Rain Prediction
+
+</h3>
+
+<p id="rainAdvice">
+
+Rainfall forecast and irrigation guidance will appear here.
+
+</p>
+
+</div>
+
+<div class="insight-card">
+
+<div class="insight-icon">
+
+<i class="fa-solid fa-temperature-high"></i>
+
+</div>
+
+<h3>
+
+Temperature Alert
+
+</h3>
+
+<p id="temperatureAdvice">
+
+Temperature-based crop protection recommendations.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==============================
+WEATHER SUMMARY
+===============================-->
+
+<section class="summary-section">
+
+<div class="summary-card">
+
+<h2>
+
+AI Weather Summary
+
+</h2>
+
+<p id="summaryText">
+
+Search a location to receive a complete AI-generated weather summary with farming recommendations, irrigation advice, and crop planning suggestions.
+
+</p>
+
+</div>
+
+</section>
+
+<!--==============================
+FARMING RECOMMENDATIONS
+===============================-->
+
+<section class="recommendation-section">
+
+<div class="card-header">
+
+<h2>
+
+Today's Farming Recommendations
+
+</h2>
+
+<p>
+
+Recommended agricultural activities according to today's weather.
+
+</p>
+
+</div>
+
+<div class="recommendation-grid">
+
+<div class="recommendation-card">
+
+<i class="fa-solid fa-droplet"></i>
+
+<h3>
+
+Irrigation
+
+</h3>
+
+<p id="irrigationAdvice">
+
+Waiting for weather data...
+
+</p>
+
+</div>
+
+<div class="recommendation-card">
+
+<i class="fa-solid fa-spray-can-sparkles"></i>
+
+<h3>
+
+Spraying
+
+</h3>
+
+<p id="sprayAdvice">
+
+Waiting for weather data...
+
+</p>
+
+</div>
+
+<div class="recommendation-card">
+
+<i class="fa-solid fa-tractor"></i>
+
+<h3>
+
+Field Work
+
+</h3>
+
+<p id="fieldAdvice">
+
+Waiting for weather data...
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+<!--==============================
+WEATHER HISTORY
+===============================-->
+
+<section class="history-section">
+
+<div class="card-header">
+
+<h2>
+
+Recent Weather Searches
+
+</h2>
+
+<p>
+
+Your latest weather search history.
+
+</p>
+
+</div>
+
+<div class="history-list" id="historyList">
+
+<div class="history-empty">
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+<p>
+
+No weather search history available.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==============================
+WEATHER ALERTS
+===============================-->
+
+<section class="alerts-section">
+
+<div class="card-header">
+
+<h2>
+
+Weather Alerts
+
+</h2>
+
+<p>
+
+Important AI-generated weather notifications.
+
+</p>
+
+</div>
+
+<div class="alert-grid">
+
+<div class="alert-card warning">
+
+<div class="alert-icon">
+
+<i class="fa-solid fa-triangle-exclamation"></i>
+
+</div>
+
+<div>
+
+<h3>
+
+Rain Alert
+
+</h3>
+
+<p id="rainAlert">
+
+No active rain alerts.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="alert-card danger">
+
+<div class="alert-icon">
+
+<i class="fa-solid fa-temperature-high"></i>
+
+</div>
+
+<div>
+
+<h3>
+
+Heat Alert
+
+</h3>
+
+<p id="heatAlert">
+
+No heatwave warnings.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="alert-card info">
+
+<div class="alert-icon">
+
+<i class="fa-solid fa-wind"></i>
+
+</div>
+
+<div>
+
+<h3>
+
+Wind Alert
+
+</h3>
+
+<p id="windAlert">
+
+No strong wind warnings.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==============================
+WEATHER STATISTICS
+===============================-->
+
+<section class="stats-section">
+
+<div class="card-header">
+
+<h2>
+
+Weather Statistics
+
+</h2>
+
+<p>
+
+Quick overview of today's weather conditions.
+
+</p>
+
+</div>
+
+<div class="stats-grid">
+
+<div class="stat-card">
+
+<h3 id="avgTemp">
+
+32°C
+
+</h3>
+
+<span>
+
+Average Temperature
+
+</span>
+
+</div>
+
+<div class="stat-card">
+
+<h3 id="avgHumidity">
+
+60%
+
+</h3>
+
+<span>
+
+Average Humidity
+
+</span>
+
+</div>
+
+<div class="stat-card">
+
+<h3 id="avgRain">
+
+20%
+
+</h3>
+
+<span>
+
+Rain Probability
+
+</span>
+
+</div>
+
+<div class="stat-card">
+
+<h3 id="avgWind">
+
+12 km/h
+
+</h3>
+
+<span>
+
+Wind Speed
+
+</span>
+
+</div>
+
+</div>
+
+</section>
+<!--==============================
+FOOTER
+===============================-->
+
+<footer class="page-footer">
+
+<p>
+
+© 2026 AgriVision AI • Smart Weather Forecast System
+
+</p>
+
+</footer>
+
+<!--==============================
+TOAST NOTIFICATION
+===============================-->
+
+<div
+id="toast"
+class="toast hidden">
+
+<span id="toastMessage">
+
+Success
+
+</span>
+
+</div>
+
+<!--==============================
+PAGE LOADER
+===============================-->
+
+<div
+id="pageLoader"
+class="page-loader hidden">
+
+<div class="loader-circle"></div>
+
+<h3>
+
+Loading Weather...
+
+</h3>
+
+<p>
+
+Please wait while AgriVision AI prepares the weather forecast.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!--==============================
+JAVASCRIPT
+===============================-->
+
+<script src="js/weather.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>AgriVision | Market Price Intelligence</title>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+<link
+rel="stylesheet"
+href="css/market.css">
+
+</head>
+
+<body>
+
+<div class="market-page">
+
+<header class="page-header">
+
+<div class="header-left">
+
+<h1>
+
+<i class="fa-solid fa-chart-line"></i>
+
+Market Price Intelligence
+
+</h1>
+
+<p>
+
+Track real-time mandi prices, analyze market trends, predict future crop prices using AI, and discover the most profitable markets for selling your produce.
+
+</p>
+
+</div>
+
+<div class="header-right">
+
+<a
+href="dashboard.html"
+class="back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back Dashboard
+
+</a>
+
+</div>
+
+</header>
+
+<div class="market-grid">
+
+<div class="input-card">
+
+<div class="card-header">
+
+<h2>
+
+Market Search
+
+</h2>
+
+<p>
+
+Select crop and market details to get AI-powered market price analysis.
+
+</p>
+
+</div>
+
+<form
+id="marketForm">
+
+<div class="form-grid">
+
+<div class="input-group">
+
+<label>
+
+Crop Name
+
+</label>
+
+<select id="cropName">
+
+<option value="">
+
+Select Crop
+
+</option>
+
+<option>Rice</option>
+
+<option>Wheat</option>
+
+<option>Maize</option>
+
+<option>Cotton</option>
+
+<option>Soybean</option>
+
+<option>Potato</option>
+
+<option>Onion</option>
+
+<option>Tomato</option>
+
+<option>Sugarcane</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+State
+
+</label>
+
+<select id="state">
+
+<option value="">
+
+Select State
+
+</option>
+
+<option>Madhya Pradesh</option>
+
+<option>Uttar Pradesh</option>
+
+<option>Maharashtra</option>
+
+<option>Rajasthan</option>
+
+<option>Punjab</option>
+
+<option>Haryana</option>
+
+<option>Gujarat</option>
+
+<option>Karnataka</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+District
+
+</label>
+
+<input
+
+type="text"
+
+id="district"
+
+placeholder="Enter District">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Market (Mandi)
+
+</label>
+
+<input
+
+type="text"
+
+id="market"
+
+placeholder="Enter Mandi Name">
+
+</div>
+<div class="input-group">
+
+<label>
+
+Date
+
+</label>
+
+<input
+
+type="date"
+
+id="priceDate">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Quantity (Quintals)
+
+</label>
+
+<input
+
+type="number"
+
+id="quantity"
+
+placeholder="Example : 50">
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Quality Grade
+
+</label>
+
+<select id="grade">
+
+<option value="">
+
+Select Grade
+
+</option>
+
+<option>Grade A</option>
+
+<option>Grade B</option>
+
+<option>Grade C</option>
+
+<option>Premium</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+Market Type
+
+</label>
+
+<select id="marketType">
+
+<option value="">
+
+Select Market Type
+
+</option>
+
+<option>Wholesale Market</option>
+
+<option>Retail Market</option>
+
+<option>Government Mandi</option>
+
+<option>Private Market</option>
+
+<option>Export Market</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div class="form-buttons">
+
+<button
+
+type="button"
+
+class="primary-btn"
+
+id="analyzeBtn">
+
+<i class="fa-solid fa-magnifying-glass-chart"></i>
+
+Analyze Market
+
+</button>
+
+<button
+
+type="reset"
+
+class="secondary-btn"
+
+id="resetBtn">
+
+<i class="fa-solid fa-rotate-right"></i>
+
+Reset
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<div class="result-card">
+
+<div class="card-header">
+
+<h2>
+
+AI Market Analysis
+
+</h2>
+
+<p>
+
+Real-time market intelligence and AI price prediction.
+
+</p>
+
+</div>
+
+<div
+
+class="ai-loader hidden"
+
+id="aiLoader">
+
+<div class="loader-circle"></div>
+
+<h3>
+
+Analyzing Market...
+
+</h3>
+
+<p>
+
+Fetching latest market trends and AI predictions.
+
+</p>
+
+</div>
+
+<div
+
+class="prediction-card hidden"
+
+id="predictionCard">
+
+<div class="prediction-top">
+
+<div class="prediction-icon">
+
+<i class="fa-solid fa-indian-rupee-sign"></i>
+
+</div>
+
+<div>
+
+<h2 id="marketStatus">
+
+Strong Market
+
+</h2>
+
+<p id="selectedCrop">
+
+Crop : --
+
+</p>
+
+</div>
+
+</div>
+
+<div class="result-grid">
+
+<div class="result-box">
+
+<span>
+
+Current Price
+
+</span>
+
+<strong id="currentPrice">
+
+₹0/Qtl
+
+</strong>
+
+</div>
+
+<div class="result-box">
+
+<span>
+
+Predicted Price
+
+</span>
+
+<strong id="predictedPrice">
+
+₹0/Qtl
+
+</strong>
+
+</div>
+
+<div class="result-box">
+
+<span>
+
+Best Market
+
+</span>
+
+<strong id="bestMarket">
+
+--
+
+</strong>
+
+</div>
+
+<div class="result-box">
+
+<span>
+
+AI Confidence
+
+</span>
+
+<strong id="confidenceValue">
+
+0%
+
+</strong>
+
+</div>
+
+</div>
+<div class="price-progress">
+
+<div class="progress-header">
+
+<span>
+
+Market Strength
+
+</span>
+
+<span id="marketStrength">
+
+0%
+
+</span>
+
+</div>
+
+<div class="progress-bar">
+
+<div
+
+class="progress-fill"
+
+id="marketProgress">
+
+</div>
+
+</div>
+
+</div>
+
+<div class="prediction-buttons">
+
+<button
+
+class="download-btn"
+
+id="downloadBtn">
+
+<i class="fa-solid fa-download"></i>
+
+Download Report
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<section class="details-section">
+
+<div class="info-card">
+
+<h2>
+
+Market Summary
+
+</h2>
+
+<div class="info-grid">
+
+<div class="info-item">
+
+<h4>
+
+Crop
+
+</h4>
+
+<p id="detailCrop">
+
+--
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+State
+
+</h4>
+
+<p id="detailState">
+
+--
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+District
+
+</h4>
+
+<p id="detailDistrict">
+
+--
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Market
+
+</h4>
+
+<p id="detailMarket">
+
+--
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Market Type
+
+</h4>
+
+<p id="detailMarketType">
+
+--
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Quality
+
+</h4>
+
+<p id="detailGrade">
+
+--
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info-card">
+
+<h2>
+
+AI Recommendation
+
+</h2>
+
+<div class="recommendation-box">
+
+<h3 id="recommendationTitle">
+
+Waiting for Analysis
+
+</h3>
+
+<p id="recommendationText">
+
+Select the market details and click
+<b>Analyze Market</b>
+to receive AI-powered selling recommendations,
+future price prediction,
+market demand analysis,
+and the best mandi suggestion.
+
+</p>
+
+</div>
+
+<div class="market-stats">
+
+<div class="stat-box">
+
+<span>
+
+Lowest Price
+
+</span>
+
+<strong id="lowestPrice">
+
+₹0/Qtl
+
+</strong>
+
+</div>
+
+<div class="stat-box">
+
+<span>
+
+Average Price
+
+</span>
+
+<strong id="averagePrice">
+
+₹0/Qtl
+
+</strong>
+
+</div>
+
+<div class="stat-box">
+
+<span>
+
+Highest Price
+
+</span>
+
+<strong id="highestPrice">
+
+₹0/Qtl
+
+</strong>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="trend-section">
+
+<div class="section-title">
+
+<h2>
+
+<i class="fa-solid fa-chart-column"></i>
+
+7-Day Price Trend
+
+</h2>
+
+</div>
+
+<div class="trend-table">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Day</th>
+
+<th>Price (₹/Qtl)</th>
+
+<th>Demand</th>
+
+<th>Trend</th>
+
+</tr>
+
+</thead>
+
+<tbody id="trendTableBody">
+
+<tr>
+
+<td>Monday</td>
+
+<td>--</td>
+
+<td>--</td>
+
+<td>Waiting...</td>
+
+</tr>
+
+<tr>
+
+<td>Tuesday</td>
+
+<td>--</td>
+
+<td>--</td>
+
+<td>Waiting...</td>
+
+</tr>
+
+<tr>
+
+<td>Wednesday</td>
+
+<td>--</td>
+
+<td>--</td>
+
+<td>Waiting...</td>
+
+</tr>
+
+<tr>
+
+<td>Thursday</td>
+
+<td>--</td>
+
+<td>--</td>
+
+<td>Waiting...</td>
+
+</tr>
+
+<tr>
+
+<td>Friday</td>
+
+<td>--</td>
+
+<td>--</td>
+
+<td>Waiting...</td>
+
+</tr>
+
+<tr>
+
+<td>Saturday</td>
+
+<td>--</td>
+
+<td>--</td>
+
+<td>Waiting...</td>
+
+</tr>
+
+<tr>
+
+<td>Sunday</td>
+
+<td>--</td>
+
+<td>--</td>
+
+<td>Waiting...</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<section class="insight-section">
+
+<div class="section-title">
+
+<h2>
+
+<i class="fa-solid fa-brain"></i>
+
+AI Market Insights
+
+</h2>
+
+</div>
+
+<div class="insight-grid">
+
+<div class="insight-card">
+
+<i class="fa-solid fa-arrow-trend-up"></i>
+
+<h3>
+
+Price Trend
+
+</h3>
+
+<p id="trendText">
+
+AI will predict whether prices are expected to rise or fall.
+
+</p>
+
+</div>
+
+<div class="insight-card">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<h3>
+
+Market Demand
+
+</h3>
+
+<p id="demandText">
+
+Current crop demand analysis will appear here.
+
+</p>
+
+</div>
+
+<div class="insight-card">
+
+<i class="fa-solid fa-store"></i>
+
+<h3>
+
+Best Selling Advice
+
+</h3>
+
+<p id="adviceText">
+
+AI will recommend the best market and selling time.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="tips-section">
+
+<div class="info-card">
+
+<h2>
+
+Selling Tips
+
+</h2>
+
+<div class="tips-list">
+
+<div class="tip-item">
+
+<i class="fa-solid fa-lightbulb"></i>
+
+<div>
+
+<h4>
+
+Sell During High Demand
+
+</h4>
+
+<p>
+
+Monitor market demand regularly and sell when prices are trending upward.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="tip-item">
+
+<i class="fa-solid fa-warehouse"></i>
+
+<div>
+
+<h4>
+
+Proper Storage
+
+</h4>
+
+<p>
+
+Store crops safely to wait for better market prices instead of selling immediately.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="tip-item">
+
+<i class="fa-solid fa-map-location-dot"></i>
+
+<div>
+
+<h4>
+
+Compare Multiple Mandis
+
+</h4>
+
+<p>
+
+Choose the market offering the highest price instead of selling at the nearest mandi.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="history-section">
+
+<div class="section-title">
+
+<h2>
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+Recent Market Searches
+
+</h2>
+
+</div>
+
+<div class="history-table">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Date</th>
+
+<th>Crop</th>
+
+<th>Market</th>
+
+<th>Predicted Price</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody id="historyTable">
+
+<tr>
+
+<td>--</td>
+
+<td>--</td>
+
+<td>--</td>
+
+<td>--</td>
+
+<td>
+
+<span class="status pending">
+
+Waiting
+
+</span>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>--</td>
+
+<td>--</td>
+
+<td>--</td>
+
+<td>--</td>
+
+<td>
+
+<span class="status pending">
+
+Waiting
+
+</span>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>--</td>
+
+<td>--</td>
+
+<td>--</td>
+
+<td>--</td>
+
+<td>
+
+<span class="status pending">
+
+Waiting
+
+</span>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<footer class="page-footer">
+
+<div class="footer-content">
+
+<p>
+
+© 2026 AgriVision AI • Market Price Intelligence Module
+
+</p>
+
+<p>
+
+AI Powered Agriculture • Smart Market Analysis • Better Profit 📈🌾
+
+</p>
+
+</div>
+
+</footer>
+
+</div>
+
+<div
+
+id="toast"
+
+class="toast hidden">
+
+<i class="fa-solid fa-circle-check"></i>
+
+<span id="toastMessage">
+
+Success
+
+</span>
+
+</div>
+
+<div
+
+id="pageLoader"
+
+class="page-loader">
+
+<div class="loader">
+
+<div class="loader-circle"></div>
+
+<h2>
+
+Loading Market Intelligence...
+
+</h2>
+
+<p>
+
+Preparing AI Market Prediction Engine
+
+</p>
+
+</div>
+
+</div>
+
+<button
+
+id="scrollTopBtn"
+
+class="scroll-top">
+
+<i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+<script src="js/market.js"></script>
+
+</body>
+
+</html>
+
+
+
+

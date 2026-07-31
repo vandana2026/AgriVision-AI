@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AgriVision | Reports</title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/reports.css">
+
+    <!-- Google Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="reports-page">
+
+    <!--==========================
+        TOP HEADER
+    ===========================-->
+
+    <header class="reports-header">
+
+        <a href="dashboard.html" class="back-btn">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Dashboard
+
+        </a>
+
+        <div class="header-text">
+
+            <h1>
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                AI Reports Center
+
+            </h1>
+
+            <p>
+
+                View, manage, download and organize all AI-generated
+                agriculture reports in one place.
+
+            </p>
+
+        </div>
+
+    </header>
+
+    <!--==========================
+        HERO SECTION
+    ===========================-->
+
+    <section class="hero-section">
+
+        <div class="hero-content">
+
+            <span class="hero-badge">
+
+                <i class="fa-solid fa-seedling"></i>
+
+                Smart Agriculture Reports
+
+            </span>
+
+            <h2>
+
+                Professional Report Management
+
+            </h2>
+
+            <p>
+
+                Store every Disease Detection, Weed Detection,
+                Crop Recommendation, Fertilizer, Irrigation,
+                Weather and Market Price report securely.
+
+            </p>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="images/report-banner.png"
+                 alt="Reports">
+
+        </div>
+
+    </section>
+
+    <!--==========================
+        SUMMARY CARDS
+    ===========================-->
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+
+            <div class="summary-icon green">
+
+                <i class="fa-solid fa-folder-open"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="totalReports">0</h2>
+
+                <p>Total Reports</p>
+
+            </div>
+
+        </div>
+
+        <div class="summary-card">
+
+            <div class="summary-icon blue">
+
+                <i class="fa-solid fa-calendar-day"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="todayReports">0</h2>
+
+                <p>Today's Reports</p>
+
+            </div>
+
+        </div>
+
+        <div class="summary-card">
+
+            <div class="summary-icon orange">
+
+                <i class="fa-solid fa-wheat-awn"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="cropReports">0</h2>
+
+                <p>Crop Reports</p>
+
+            </div>
+
+        </div>
+
+        <div class="summary-card">
+
+            <div class="summary-icon purple">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+            </div>
+
+            <div>
+
+                <h2 id="marketReports">0</h2>
+
+                <p>Market Reports</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--==========================
+        FILTER CARD
+    ===========================-->
+
+    <section class="filter-card">
+
+        <h2>
+
+            <i class="fa-solid fa-filter"></i>
+
+            Filter Reports
+
+        </h2>
+
+        <form id="reportFilterForm">
+
+            <div class="filter-grid">
+
+                <select id="moduleFilter">
+
+                    <option value="all">All Modules</option>
+
+                    <option>Disease Detection</option>
+
+                    <option>Weed Detection</option>
+
+                    <option>Vegetable Detection</option>
+
+                    <option>Fruit Disease</option>
+
+                    <option>Crop Recommendation</option>
+
+                    <option>Fertilizer</option>
+
+                    <option>Irrigation</option>
+
+                    <option>Weather</option>
+
+                    <option>Market Price</option>
+
+                </select>
+
+                <input type="date"
+                       id="dateFilter">
+
+                <input type="text"
+                       id="searchReport"
+                       placeholder="Search reports...">
+
+                <select id="sortReports">
+
+                    <option>Newest First</option>
+
+                    <option>Oldest First</option>
+
+                </select>
+
+                <button type="submit"
+                        id="applyFilter">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Apply Filter
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+    <!--==========================
+        REPORTS TABLE
+    ===========================-->
+
+    <section class="table-card">
+
+        <div class="table-header">
+
+            <h2>
+
+                <i class="fa-solid fa-table"></i>
+
+                AI Generated Reports
+
+            </h2>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="report-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Module</th>
+
+                        <th>Title</th>
+
+                        <th>Date</th>
+
+                        <th>Status</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="reportTable">
+
+                    <tr>
+
+                        <td colspan="6">
+
+                            No Reports Available
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!--==========================
+        REPORT DETAILS
+    ===========================-->
+
+    <section class="details-card">
+
+        <h2>
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            Report Details
+
+        </h2>
+
+        <div class="details-grid">
+
+            <div class="detail-box">
+
+                <label>Module</label>
+
+                <p id="reportModule">--</p>
+
+            </div>
+
+            <div class="detail-box">
+
+                <label>Title</label>
+
+                <p id="reportTitle">--</p>
+
+            </div>
+
+            <div class="detail-box">
+
+                <label>Date & Time</label>
+
+                <p id="reportDate">--</p>
+
+            </div>
+
+            <div class="detail-box full-width">
+
+                <label>Prediction / Result</label>
+
+                <p id="reportResult">
+
+                    Select a report to view details.
+
+                </p>
+
+            </div>
+
+            <div class="detail-box full-width">
+
+                <label>AI Recommendation</label>
+
+                <p id="reportRecommendation">
+
+                    Waiting...
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="action-buttons">
+
+            <button id="downloadReport" class="btn green">
+
+                <i class="fa-solid fa-download"></i>
+
+                Export Report
+
+            </button>
+
+            <button id="deleteReport" class="btn red">
+
+                <i class="fa-solid fa-trash"></i>
+
+                Delete Report
+
+            </button>
+
+            <button id="clearReports" class="btn dark">
+
+                <i class="fa-solid fa-trash-can"></i>
+
+                Clear All
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!--==========================
+        PAGINATION
+    ===========================-->
+
+    <section class="pagination">
+
+        <button id="prevPage">
+
+            <i class="fa-solid fa-angle-left"></i>
+
+            Previous
+
+        </button>
+
+        <span id="pageNumber">
+
+            Page 1 of 1
+
+        </span>
+
+        <button id="nextPage">
+
+            Next
+
+            <i class="fa-solid fa-angle-right"></i>
+
+        </button>
+
+    </section>
+
+    <!--==========================
+        LOADER
+    ===========================-->
+
+    <div class="loader hidden" id="reportLoader">
+
+        <div class="spinner"></div>
+
+        <h3>
+
+            Loading Reports...
+
+        </h3>
+
+        <p>
+
+            Please wait while AgriVision loads your AI reports.
+
+        </p>
+
+    </div>
+
+    <!--==========================
+        FOOTER
+    ===========================-->
+
+    <footer class="reports-footer">
+
+        <p>
+
+            © 2026 AgriVision • AI Smart Agriculture System
+
+        </p>
+
+    </footer>
+
+</div>
+
+<!--==========================
+    JAVASCRIPT
+===========================-->
+
+<script src="js/reports.js"></script>
+
+</body>
+
+</html>

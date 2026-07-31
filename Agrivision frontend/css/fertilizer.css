@@ -1,0 +1,1766 @@
+/*==================================================
+    AGRIVISION AI
+    Fertilizer Recommendation
+    fertilizer.css
+    Section 1/5
+==================================================*/
+
+/*==============================
+GOOGLE FONT
+==============================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/*==============================
+RESET
+==============================*/
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    background:#F4FDF6;
+
+    color:#1F2937;
+
+    min-height:100vh;
+
+}
+
+/*==============================
+MAIN PAGE
+==============================*/
+
+.fertilizer-page{
+
+    max-width:1450px;
+
+    margin:auto;
+
+    padding:40px;
+
+}
+
+/*==============================
+PAGE HEADER
+==============================*/
+
+.page-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:35px;
+
+}
+
+.header-left h1{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:#16A34A;
+
+    margin-bottom:10px;
+
+}
+
+.header-left h1 i{
+
+    margin-right:10px;
+
+}
+
+.header-left p{
+
+    max-width:720px;
+
+    color:#6B7280;
+
+    line-height:1.8;
+
+}
+
+/*==============================
+BACK BUTTON
+==============================*/
+
+.back-btn{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:14px 26px;
+
+    border-radius:14px;
+
+    text-decoration:none;
+
+    color:#FFFFFF;
+
+    background:linear-gradient(135deg,#16A34A,#15803D);
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+.back-btn:hover{
+
+    transform:translateY(-3px);
+
+    background:linear-gradient(135deg,#15803D,#166534);
+
+}
+
+/*==============================
+MAIN GRID
+==============================*/
+
+.fertilizer-grid{
+
+    display:grid;
+
+    grid-template-columns:400px 1fr;
+
+    gap:30px;
+
+    align-items:start;
+
+}
+
+/*==============================
+CARDS
+==============================*/
+
+.input-card,
+.result-card{
+
+    background:#FFFFFF;
+
+    border-radius:22px;
+
+    padding:30px;
+
+    border:1px solid #E5E7EB;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+/*==============================
+CARD HEADER
+==============================*/
+
+.card-header{
+
+    margin-bottom:22px;
+
+}
+
+.card-header h2{
+
+    color:#16A34A;
+
+    font-size:24px;
+
+    margin-bottom:8px;
+
+}
+
+.card-header p{
+
+    color:#6B7280;
+
+    font-size:14px;
+
+    line-height:1.7;
+
+}
+
+/*==============================
+FORM
+==============================*/
+
+.form-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    margin-bottom:18px;
+
+}
+
+.form-group label{
+
+    font-weight:600;
+
+    margin-bottom:8px;
+
+    color:#374151;
+
+}
+
+.form-group input,
+.form-group select{
+
+    padding:14px 16px;
+
+    border:2px solid #E5E7EB;
+
+    border-radius:12px;
+
+    outline:none;
+
+    font-size:15px;
+
+    transition:.3s;
+
+    background:#FFFFFF;
+
+}
+
+.form-group input:focus,
+.form-group select:focus{
+
+    border-color:#16A34A;
+
+    box-shadow:0 0 0 4px rgba(22,163,74,.12);
+
+}
+/*==================================================
+    AGRIVISION AI
+    Fertilizer Recommendation
+    fertilizer.css
+    Section 2/5
+==================================================*/
+
+/*==============================
+ACTION BUTTONS
+==============================*/
+
+.action-buttons{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:25px;
+
+}
+
+.analyze-btn,
+.reset-btn{
+
+    flex:1;
+
+    border:none;
+
+    padding:15px;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+.analyze-btn{
+
+    color:#FFFFFF;
+
+    background:linear-gradient(135deg,#16A34A,#15803D);
+
+}
+
+.analyze-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 30px rgba(22,163,74,.25);
+
+}
+
+.reset-btn{
+
+    background:#EEF2F7;
+
+    color:#374151;
+
+}
+
+.reset-btn:hover{
+
+    background:#E5E7EB;
+
+}
+
+/*==============================
+AI LOADER
+==============================*/
+
+.ai-loader{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:50px 20px;
+
+}
+
+.loader-circle{
+
+    width:70px;
+
+    height:70px;
+
+    border:6px solid #DCFCE7;
+
+    border-top:6px solid #16A34A;
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+
+    margin-bottom:20px;
+
+}
+
+@keyframes spin{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+.ai-loader h3{
+
+    color:#16A34A;
+
+    margin-bottom:10px;
+
+}
+
+.ai-loader p{
+
+    color:#6B7280;
+
+}
+
+/*==============================
+PREDICTION CARD
+==============================*/
+
+.prediction-card{
+
+    animation:fadeIn .5s ease;
+
+}
+
+.prediction-top{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    margin-bottom:25px;
+
+}
+
+.prediction-icon{
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#22C55E,#15803D);
+
+    color:#FFFFFF;
+
+    font-size:38px;
+
+    box-shadow:0 15px 30px rgba(22,163,74,.25);
+
+}
+
+.prediction-top h2{
+
+    color:#111827;
+
+    font-size:30px;
+
+    margin-bottom:5px;
+
+}
+
+.prediction-top p{
+
+    color:#6B7280;
+
+}
+
+/*==============================
+RESULT GRID
+==============================*/
+
+.result-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
+
+    margin-top:20px;
+
+}
+
+.result-box{
+
+    background:#F9FAFB;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:16px;
+
+    padding:20px;
+
+    text-align:center;
+
+    transition:.3s;
+
+}
+
+.result-box:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 12px 25px rgba(0,0,0,.08);
+
+}
+
+.result-box span{
+
+    display:block;
+
+    color:#6B7280;
+
+    font-size:14px;
+
+    margin-bottom:8px;
+
+}
+
+.result-box strong{
+
+    color:#111827;
+
+    font-size:22px;
+
+}
+
+/*==============================
+CONFIDENCE BAR
+==============================*/
+
+.confidence-section{
+
+    margin-top:25px;
+
+}
+
+.confidence-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:10px;
+
+    font-weight:600;
+
+    color:#374151;
+
+}
+
+.progress-box{
+
+    width:100%;
+
+    height:12px;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    background:#E5E7EB;
+
+}
+
+.progress{
+
+    width:0%;
+
+    height:100%;
+
+    background:linear-gradient(90deg,#22C55E,#15803D);
+
+    transition:width .6s ease;
+
+}
+
+/*==============================
+DOWNLOAD BUTTON
+==============================*/
+
+.prediction-buttons{
+
+    margin-top:25px;
+
+}
+
+.download-btn{
+
+    width:100%;
+
+    border:none;
+
+    padding:16px;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    color:#FFFFFF;
+
+    background:linear-gradient(135deg,#16A34A,#15803D);
+
+    transition:.35s;
+
+}
+
+.download-btn:hover{
+
+    transform:translateY(-3px);
+
+}
+/*==================================================
+    AGRIVISION AI
+    Fertilizer Recommendation
+    fertilizer.css
+    Section 3/5
+==================================================*/
+
+/*==============================
+INFO SECTION
+==============================*/
+
+.info-section{
+
+    margin-top:45px;
+
+}
+
+.info-card{
+
+    background:#FFFFFF;
+
+    border-radius:22px;
+
+    padding:30px;
+
+    margin-bottom:30px;
+
+    border:1px solid #E5E7EB;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.06);
+
+}
+
+.info-card h2{
+
+    color:#16A34A;
+
+    margin-bottom:22px;
+
+    font-size:24px;
+
+}
+
+.info-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:20px;
+
+}
+
+.info-item{
+
+    background:#F9FAFB;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:16px;
+
+    padding:20px;
+
+    transition:.35s;
+
+}
+
+.info-item:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 12px 24px rgba(0,0,0,.08);
+
+}
+
+.info-item h4{
+
+    color:#374151;
+
+    font-size:15px;
+
+    margin-bottom:10px;
+
+}
+
+.info-item p{
+
+    color:#111827;
+
+    font-size:17px;
+
+    font-weight:600;
+
+}
+
+/*==============================
+APPLICATION GUIDE
+==============================*/
+
+.treatment-box{
+
+    background:#F0FDF4;
+
+    border-left:6px solid #16A34A;
+
+    border-radius:16px;
+
+    padding:24px;
+
+}
+
+.treatment-box h3{
+
+    color:#15803D;
+
+    margin-bottom:14px;
+
+    font-size:22px;
+
+}
+
+.treatment-box p{
+
+    color:#374151;
+
+    line-height:1.8;
+
+}
+
+/*==============================
+AI INSIGHTS
+==============================*/
+
+.insights-section{
+
+    margin-top:45px;
+
+}
+
+.insight-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:24px;
+
+    margin-top:25px;
+
+}
+
+.insight-card{
+
+    background:#FFFFFF;
+
+    border-radius:20px;
+
+    padding:28px;
+
+    text-align:center;
+
+    border:1px solid #E5E7EB;
+
+    box-shadow:0 12px 28px rgba(0,0,0,.06);
+
+    transition:.35s;
+
+}
+
+.insight-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 36px rgba(0,0,0,.12);
+
+}
+
+.insight-icon{
+
+    width:75px;
+
+    height:75px;
+
+    margin:auto;
+
+    margin-bottom:18px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#22C55E,#15803D);
+
+    color:#FFFFFF;
+
+    font-size:30px;
+
+}
+
+.insight-card h3{
+
+    color:#111827;
+
+    margin-bottom:12px;
+
+}
+
+.insight-card p{
+
+    color:#6B7280;
+
+    line-height:1.8;
+
+}
+
+/*==============================
+HEALTH SCORE
+==============================*/
+
+.health-section{
+
+    margin-top:45px;
+
+}
+
+.health-card{
+
+    background:linear-gradient(135deg,#16A34A,#15803D);
+
+    color:#FFFFFF;
+
+    border-radius:24px;
+
+    padding:35px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:24px;
+
+    box-shadow:0 18px 40px rgba(22,163,74,.25);
+
+}
+
+.health-icon{
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.18);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:40px;
+
+}
+
+.health-card h2{
+
+    margin-bottom:10px;
+
+}
+
+.health-card h1{
+
+    font-size:54px;
+
+    margin-bottom:8px;
+
+    font-weight:800;
+
+}
+
+.health-card p{
+
+    opacity:.95;
+
+}
+
+/*==============================
+FADE ANIMATION
+==============================*/
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.fade-in{
+
+    animation:fadeIn .5s ease;
+
+}
+/*==================================================
+    AGRIVISION AI
+    Fertilizer Recommendation
+    fertilizer.css
+    Section 4/5
+==================================================*/
+
+/*==============================
+RECOMMENDATION HISTORY
+==============================*/
+
+.history-section{
+
+    margin-top:45px;
+
+}
+
+.history-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.history-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:#FFFFFF;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:18px;
+
+    padding:20px 24px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.06);
+
+    transition:.35s;
+
+}
+
+.history-item:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.10);
+
+}
+
+.history-left h4{
+
+    color:#111827;
+
+    margin-bottom:6px;
+
+    font-size:18px;
+
+}
+
+.history-left p{
+
+    color:#6B7280;
+
+    font-size:14px;
+
+}
+
+.history-left small{
+
+    display:block;
+
+    margin-top:6px;
+
+    color:#9CA3AF;
+
+    font-size:12px;
+
+}
+
+.history-right{
+
+    background:#DCFCE7;
+
+    color:#15803D;
+
+    padding:10px 18px;
+
+    border-radius:30px;
+
+    font-weight:700;
+
+}
+
+.history-empty{
+
+    text-align:center;
+
+    color:#9CA3AF;
+
+    padding:45px;
+
+}
+
+.history-empty i{
+
+    font-size:42px;
+
+    margin-bottom:15px;
+
+}
+
+/*==============================
+FERTILIZER TYPES
+==============================*/
+
+.fertilizer-section{
+
+    margin-top:45px;
+
+}
+
+.severity-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:24px;
+
+    margin-top:25px;
+
+}
+
+.severity-card{
+
+    background:#FFFFFF;
+
+    border-radius:20px;
+
+    padding:28px;
+
+    text-align:center;
+
+    border:2px solid transparent;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.06);
+
+    transition:.35s;
+
+}
+
+.severity-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 36px rgba(0,0,0,.12);
+
+}
+
+.severity-card h3{
+
+    margin-bottom:15px;
+
+    font-size:22px;
+
+}
+
+.severity-card p{
+
+    color:#6B7280;
+
+    line-height:1.8;
+
+    font-size:15px;
+
+}
+
+/*==============================
+TYPE COLORS
+==============================*/
+
+.severity-card.low{
+
+    border-color:#22C55E;
+
+}
+
+.severity-card.low h3{
+
+    color:#15803D;
+
+}
+
+.severity-card.medium{
+
+    border-color:#F59E0B;
+
+}
+
+.severity-card.medium h3{
+
+    color:#D97706;
+
+}
+
+.severity-card.high{
+
+    border-color:#3B82F6;
+
+}
+
+.severity-card.high h3{
+
+    color:#2563EB;
+
+}
+
+/*==============================
+SUMMARY SECTION
+==============================*/
+
+.summary-section{
+
+    margin-top:45px;
+
+}
+
+.summary-card{
+
+    background:#FFFFFF;
+
+    border-radius:22px;
+
+    padding:30px;
+
+    border:1px solid #E5E7EB;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.06);
+
+}
+
+.summary-card h2{
+
+    color:#16A34A;
+
+    margin-bottom:18px;
+
+}
+
+.summary-card p{
+
+    color:#374151;
+
+    line-height:1.9;
+
+    font-size:15px;
+
+}
+
+/*==============================
+FOOTER
+==============================*/
+
+.page-footer{
+
+    margin-top:50px;
+
+    text-align:center;
+
+    color:#6B7280;
+
+    padding:25px 0;
+
+    border-top:1px solid #E5E7EB;
+
+    font-size:14px;
+
+}
+/*==================================================
+    AGRIVISION AI
+    Fertilizer Recommendation
+    fertilizer.css
+    Section 4/5
+==================================================*/
+
+/*==============================
+RECOMMENDATION HISTORY
+==============================*/
+
+.history-section{
+
+    margin-top:45px;
+
+}
+
+.history-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.history-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:#FFFFFF;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:18px;
+
+    padding:20px 24px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.06);
+
+    transition:.35s;
+
+}
+
+.history-item:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.10);
+
+}
+
+.history-left h4{
+
+    color:#111827;
+
+    margin-bottom:6px;
+
+    font-size:18px;
+
+}
+
+.history-left p{
+
+    color:#6B7280;
+
+    font-size:14px;
+
+}
+
+.history-left small{
+
+    display:block;
+
+    margin-top:6px;
+
+    color:#9CA3AF;
+
+    font-size:12px;
+
+}
+
+.history-right{
+
+    background:#DCFCE7;
+
+    color:#15803D;
+
+    padding:10px 18px;
+
+    border-radius:30px;
+
+    font-weight:700;
+
+}
+
+.history-empty{
+
+    text-align:center;
+
+    color:#9CA3AF;
+
+    padding:45px;
+
+}
+
+.history-empty i{
+
+    font-size:42px;
+
+    margin-bottom:15px;
+
+}
+
+/*==============================
+FERTILIZER TYPES
+==============================*/
+
+.fertilizer-section{
+
+    margin-top:45px;
+
+}
+
+.severity-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:24px;
+
+    margin-top:25px;
+
+}
+
+.severity-card{
+
+    background:#FFFFFF;
+
+    border-radius:20px;
+
+    padding:28px;
+
+    text-align:center;
+
+    border:2px solid transparent;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.06);
+
+    transition:.35s;
+
+}
+
+.severity-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 36px rgba(0,0,0,.12);
+
+}
+
+.severity-card h3{
+
+    margin-bottom:15px;
+
+    font-size:22px;
+
+}
+
+.severity-card p{
+
+    color:#6B7280;
+
+    line-height:1.8;
+
+    font-size:15px;
+
+}
+
+/*==============================
+TYPE COLORS
+==============================*/
+
+.severity-card.low{
+
+    border-color:#22C55E;
+
+}
+
+.severity-card.low h3{
+
+    color:#15803D;
+
+}
+
+.severity-card.medium{
+
+    border-color:#F59E0B;
+
+}
+
+.severity-card.medium h3{
+
+    color:#D97706;
+
+}
+
+.severity-card.high{
+
+    border-color:#3B82F6;
+
+}
+
+.severity-card.high h3{
+
+    color:#2563EB;
+
+}
+
+/*==============================
+SUMMARY SECTION
+==============================*/
+
+.summary-section{
+
+    margin-top:45px;
+
+}
+
+.summary-card{
+
+    background:#FFFFFF;
+
+    border-radius:22px;
+
+    padding:30px;
+
+    border:1px solid #E5E7EB;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.06);
+
+}
+
+.summary-card h2{
+
+    color:#16A34A;
+
+    margin-bottom:18px;
+
+}
+
+.summary-card p{
+
+    color:#374151;
+
+    line-height:1.9;
+
+    font-size:15px;
+
+}
+
+/*==============================
+FOOTER
+==============================*/
+
+.page-footer{
+
+    margin-top:50px;
+
+    text-align:center;
+
+    color:#6B7280;
+
+    padding:25px 0;
+
+    border-top:1px solid #E5E7EB;
+
+    font-size:14px;
+
+}
+/*==================================================
+    AGRIVISION AI
+    Fertilizer Recommendation
+    fertilizer.css
+    Section 5/5
+==================================================*/
+
+/*==============================
+TOAST NOTIFICATION
+==============================*/
+
+.toast{
+
+    position:fixed;
+
+    top:25px;
+
+    right:25px;
+
+    background:#16A34A;
+
+    color:#FFFFFF;
+
+    padding:16px 22px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.18);
+
+    z-index:9999;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:translateY(-20px);
+
+    transition:.35s;
+
+}
+
+.toast.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateY(0);
+
+}
+
+/*==============================
+PAGE LOADER
+==============================*/
+
+.page-loader{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(255,255,255,.96);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:20px;
+
+    z-index:99999;
+
+}
+
+.page-loader h3{
+
+    color:#16A34A;
+
+    font-size:26px;
+
+}
+
+.page-loader p{
+
+    color:#6B7280;
+
+    text-align:center;
+
+    max-width:420px;
+
+    line-height:1.7;
+
+}
+
+/*==============================
+RESPONSIVE DESIGN
+==============================*/
+
+@media(max-width:1200px){
+
+    .fertilizer-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .info-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .insight-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .severity-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .fertilizer-page{
+
+        padding:20px;
+
+    }
+
+    .page-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:20px;
+
+    }
+
+    .action-buttons{
+
+        flex-direction:column;
+
+    }
+
+    .prediction-top{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+    .health-card{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+    .result-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .header-left h1{
+
+        font-size:28px;
+
+    }
+
+    .prediction-top h2{
+
+        font-size:24px;
+
+    }
+
+    .health-card h1{
+
+        font-size:42px;
+
+    }
+
+}
+
+/*==============================
+UTILITY CLASSES
+==============================*/
+
+.hidden{
+
+    display:none !important;
+
+}
+
+.text-center{
+
+    text-align:center;
+
+}
+
+.mt-20{
+
+    margin-top:20px;
+
+}
+
+.mb-20{
+
+    margin-bottom:20px;
+
+}
+
+.w-100{
+
+    width:100%;
+
+}
+
+/*==============================
+CUSTOM SCROLLBAR
+==============================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#DCFCE7;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#16A34A;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#15803D;
+
+}
+
+/*==================================================
+    END OF fertilizer.css
+==================================================*/

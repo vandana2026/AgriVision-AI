@@ -1,0 +1,30 @@
+# Virtual Environment
+backend/.venv/
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# AI Models
+*.h5
+*.keras
+*.pt
+*.pth
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>AgriVision | AI Fertilizer Recommendation</title>
+
+<!-- Google Font -->
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<!-- Font Awesome -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+<!-- CSS -->
+
+<link rel="stylesheet"
+href="css/fertilizer.css">
+
+</head>
+
+<body>
+
+<div class="fertilizer-page">
+
+<!--==============================
+PAGE HEADER
+===============================-->
+
+<header class="page-header">
+
+<div class="header-left">
+
+<h1>
+
+<i class="fa-solid fa-flask"></i>
+
+AI Fertilizer Recommendation
+
+</h1>
+
+<p>
+
+Get intelligent fertilizer recommendations based on crop type, soil nutrients, pH level and environmental conditions.
+
+</p>
+
+</div>
+
+<div class="header-right">
+
+<a
+href="dashboard.html"
+class="back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back Dashboard
+
+</a>
+
+</div>
+
+</header>
+
+<!--==============================
+MAIN GRID
+===============================-->
+
+<div class="fertilizer-grid">
+
+<!--==============================
+INPUT CARD
+===============================-->
+
+<div class="input-card">
+
+<div class="card-header">
+
+<h2>
+
+Crop & Soil Details
+
+</h2>
+
+<p>
+
+Enter your farm information to receive an AI-powered fertilizer recommendation.
+
+</p>
+
+</div>
+
+<div class="form-group">
+
+<label>
+
+Crop Type
+
+</label>
+
+<select id="cropType">
+
+<option value="">Select Crop</option>
+
+<option>Rice</option>
+
+<option>Wheat</option>
+
+<option>Maize</option>
+
+<option>Cotton</option>
+
+<option>Sugarcane</option>
+
+<option>Tomato</option>
+
+<option>Potato</option>
+
+<option>Onion</option>
+
+<option>Banana</option>
+
+<option>Mango</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>
+
+Soil Type
+
+</label>
+
+<select id="soilType">
+
+<option value="">Select Soil</option>
+
+<option>Black Soil</option>
+
+<option>Red Soil</option>
+
+<option>Alluvial Soil</option>
+
+<option>Clay Soil</option>
+
+<option>Sandy Soil</option>
+
+<option>Loamy Soil</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>
+
+Nitrogen (N)
+
+</label>
+
+<input
+type="number"
+id="nitrogen"
+placeholder="Enter Nitrogen value">
+
+</div>
+
+<div class="form-group">
+
+<label>
+
+Phosphorus (P)
+
+</label>
+
+<input
+type="number"
+id="phosphorus"
+placeholder="Enter Phosphorus value">
+
+</div>
+<div class="form-group">
+
+<label>
+
+Potassium (K)
+
+</label>
+
+<input
+type="number"
+id="potassium"
+placeholder="Enter Potassium value">
+
+</div>
+
+<div class="form-group">
+
+<label>
+
+Soil pH
+
+</label>
+
+<input
+type="number"
+step="0.1"
+id="phValue"
+placeholder="e.g. 6.5">
+
+</div>
+
+<div class="form-group">
+
+<label>
+
+Temperature (°C)
+
+</label>
+
+<input
+type="number"
+id="temperature"
+placeholder="Enter Temperature">
+
+</div>
+
+<div class="form-group">
+
+<label>
+
+Humidity (%)
+
+</label>
+
+<input
+type="number"
+id="humidity"
+placeholder="Enter Humidity">
+
+</div>
+
+<div class="form-group">
+
+<label>
+
+Rainfall (mm)
+
+</label>
+
+<input
+type="number"
+id="rainfall"
+placeholder="Enter Rainfall">
+
+</div>
+
+<div class="action-buttons">
+
+<button
+class="analyze-btn"
+id="recommendBtn">
+
+<i class="fa-solid fa-flask"></i>
+
+Get Recommendation
+
+</button>
+
+<button
+class="reset-btn"
+id="resetBtn">
+
+<i class="fa-solid fa-rotate-right"></i>
+
+Reset
+
+</button>
+
+</div>
+
+</div>
+
+<!--==============================
+RESULT CARD
+===============================-->
+
+<div class="result-card">
+
+<div class="card-header">
+
+<h2>
+
+AI Recommendation Result
+
+</h2>
+
+<p>
+
+Recommended fertilizer and nutrient analysis.
+
+</p>
+
+</div>
+
+<!-- AI Loader -->
+
+<div
+class="ai-loader hidden"
+id="aiLoader">
+
+<div class="loader-circle"></div>
+
+<h3>
+
+Analyzing Soil...
+
+</h3>
+
+<p>
+
+AgriVision AI is generating the best fertilizer recommendation.
+
+</p>
+
+</div>
+
+<!-- Prediction -->
+
+<div
+class="prediction-card hidden"
+id="predictionCard">
+
+<div class="prediction-top">
+
+<div class="prediction-icon">
+
+<i class="fa-solid fa-seedling"></i>
+
+</div>
+
+<div>
+
+<h2 id="fertilizerName">
+
+Recommended Fertilizer
+
+</h2>
+
+<p id="fertilizerCategory">
+
+Category
+
+</p>
+
+</div>
+
+</div>
+
+<div class="result-grid">
+
+<div class="result-box">
+
+<span>Confidence</span>
+
+<strong id="confidenceValue">
+
+0%
+
+</strong>
+
+</div>
+
+<div class="result-box">
+
+<span>Soil Status</span>
+
+<strong id="soilStatus">
+
+Healthy
+
+</strong>
+
+</div>
+
+<div class="result-box">
+
+<span>Nutrient Level</span>
+
+<strong id="nutrientLevel">
+
+Balanced
+
+</strong>
+
+</div>
+
+<div class="result-box">
+
+<span>Priority</span>
+
+<strong id="priorityLevel">
+
+Normal
+
+</strong>
+
+</div>
+
+</div>
+<!--==============================
+CONFIDENCE SECTION
+===============================-->
+
+<div class="confidence-section">
+
+<div class="confidence-header">
+
+<span>
+
+Recommendation Confidence
+
+</span>
+
+<span id="confidencePercent">
+
+0%
+
+</span>
+
+</div>
+
+<div class="progress-box">
+
+<div
+class="progress"
+id="confidenceBar">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- DOWNLOAD -->
+
+<div class="prediction-buttons">
+
+<button
+class="download-btn"
+id="downloadBtn">
+
+<i class="fa-solid fa-download"></i>
+
+Download Report
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!--==============================
+FERTILIZER DETAILS
+===============================-->
+
+<section class="info-section">
+
+<div class="info-card">
+
+<h2>
+
+Fertilizer Information
+
+</h2>
+
+<div class="info-grid">
+
+<div class="info-item">
+
+<h4>
+
+Recommended Fertilizer
+
+</h4>
+
+<p id="detailFertilizer">
+
+Unknown
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Category
+
+</h4>
+
+<p id="detailCategory">
+
+-
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Application Rate
+
+</h4>
+
+<p id="applicationRate">
+
+-
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Application Time
+
+</h4>
+
+<p id="applicationTime">
+
+-
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!--==============================
+NUTRIENT ANALYSIS
+===============================-->
+
+<div class="info-card">
+
+<h2>
+
+Nutrient Analysis
+
+</h2>
+
+<div class="info-grid">
+
+<div class="info-item">
+
+<h4>
+
+Nitrogen (N)
+
+</h4>
+
+<p id="nitrogenStatus">
+
+Normal
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Phosphorus (P)
+
+</h4>
+
+<p id="phosphorusStatus">
+
+Normal
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Potassium (K)
+
+</h4>
+
+<p id="potassiumStatus">
+
+Normal
+
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>
+
+Soil pH
+
+</h4>
+
+<p id="soilPhStatus">
+
+Neutral
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!--==============================
+APPLICATION GUIDE
+===============================-->
+
+<div class="info-card">
+
+<h2>
+
+Application Guide
+
+</h2>
+
+<div class="treatment-box">
+
+<h3 id="guideTitle">
+
+Application Instructions
+
+</h3>
+
+<p id="guideText">
+
+AI-generated fertilizer application instructions will appear here after analysis.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+<!--==============================
+AI INSIGHTS
+===============================-->
+
+<section class="insights-section">
+
+<div class="card-header">
+
+<h2>
+
+AI Fertilizer Insights
+
+</h2>
+
+<p>
+
+Smart fertilizer analysis generated by AgriVision AI.
+
+</p>
+
+</div>
+
+<div class="insight-grid">
+
+<div class="insight-card">
+
+<div class="insight-icon">
+
+<i class="fa-solid fa-flask"></i>
+
+</div>
+
+<h3>
+
+Nutrient Analysis
+
+</h3>
+
+<p id="nutrientInsight">
+
+Upload soil information to analyze nutrient deficiency.
+
+</p>
+
+</div>
+
+<div class="insight-card">
+
+<div class="insight-icon">
+
+<i class="fa-solid fa-seedling"></i>
+
+</div>
+
+<h3>
+
+Crop Recommendation
+
+</h3>
+
+<p id="cropInsight">
+
+AI will recommend the most suitable fertilizer for your crop.
+
+</p>
+
+</div>
+
+<div class="insight-card">
+
+<div class="insight-icon">
+
+<i class="fa-solid fa-leaf"></i>
+
+</div>
+
+<h3>
+
+Soil Health
+
+</h3>
+
+<p id="soilInsight">
+
+Soil health analysis will appear here after recommendation.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==============================
+FERTILIZER HEALTH SCORE
+===============================-->
+
+<section class="health-section">
+
+<div class="health-card">
+
+<div class="health-icon">
+
+<i class="fa-solid fa-chart-line"></i>
+
+</div>
+
+<div>
+
+<h2>
+
+Soil Fertility Score
+
+</h2>
+
+<h1 id="fertilityScore">
+
+100%
+
+</h1>
+
+<p>
+
+Calculated using NPK values, pH level and environmental conditions.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==============================
+RECOMMENDATION HISTORY
+===============================-->
+
+<section class="history-section">
+
+<div class="card-header">
+
+<h2>
+
+Recent Recommendations
+
+</h2>
+
+<p>
+
+Your latest fertilizer recommendations.
+
+</p>
+
+</div>
+
+<div
+class="history-list"
+id="historyList">
+
+<div class="history-empty">
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+<p>
+
+No recommendation history available.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==============================
+FERTILIZER TYPES
+===============================-->
+
+<section class="fertilizer-section">
+
+<div class="card-header">
+
+<h2>
+
+Common Fertilizer Types
+
+</h2>
+
+<p>
+
+Quick guide to commonly used fertilizers.
+
+</p>
+
+</div>
+
+<div class="severity-grid">
+
+<div class="severity-card low">
+
+<h3>
+
+🌱 Organic
+
+</h3>
+
+<p>
+
+Compost, Vermicompost, Farmyard Manure and Bio Fertilizers improve long-term soil health.
+
+</p>
+
+</div>
+
+<div class="severity-card medium">
+
+<h3>
+
+🧪 Chemical
+
+</h3>
+
+<p>
+
+Urea, DAP, MOP and NPK fertilizers provide nutrients quickly for crop growth.
+
+</p>
+
+</div>
+
+<div class="severity-card high">
+
+<h3>
+
+⚡ Micronutrients
+
+</h3>
+
+<p>
+
+Zinc, Boron, Iron and Magnesium fertilizers correct micronutrient deficiencies.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+<!--==============================
+AI SUMMARY
+===============================-->
+
+<section class="summary-section">
+
+<div class="summary-card">
+
+<h2>
+
+AI Summary
+
+</h2>
+
+<p id="summaryText">
+
+Enter crop, soil and nutrient information to receive an AI-generated fertilizer recommendation, nutrient analysis, soil fertility assessment and application guidance.
+
+</p>
+
+</div>
+
+</section>
+
+<!--==============================
+FOOTER
+===============================-->
+
+<footer class="page-footer">
+
+<p>
+
+© 2026 AgriVision AI • Fertilizer Recommendation System
+
+</p>
+
+</footer>
+
+<!--==============================
+TOAST NOTIFICATION
+===============================-->
+
+<div
+id="toast"
+class="toast hidden">
+
+<span id="toastMessage">
+
+Success
+
+</span>
+
+</div>
+
+<!--==============================
+PAGE LOADER
+===============================-->
+
+<div
+id="pageLoader"
+class="page-loader hidden">
+
+<div class="loader-circle"></div>
+
+<h3>
+
+Processing Recommendation...
+
+</h3>
+
+<p>
+
+Please wait while AgriVision AI analyzes your soil and recommends the best fertilizer.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!--==============================
+JAVASCRIPT
+===============================-->
+
+<script src="js/fertilizer.js"></script>
+
+</body>
+
+</html>

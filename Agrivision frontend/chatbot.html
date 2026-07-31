@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+
+AgriVision | AI Agriculture Assistant
+
+</title>
+
+<link
+rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link
+rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+<link
+rel="stylesheet"
+href="css/chatbot.css">
+
+</head>
+
+<body>
+
+<div class="chatbot-page">
+
+<header class="page-header">
+
+<div class="header-left">
+
+<h1>
+
+<i class="fa-solid fa-robot"></i>
+
+AI Agriculture Assistant
+
+</h1>
+
+<p>
+
+Ask anything about crops, fertilizers, irrigation, diseases, weather, market prices, farming practices and receive intelligent AI-powered guidance.
+
+</p>
+
+</div>
+
+<div class="header-right">
+
+<a
+href="dashboard.html"
+class="back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back Dashboard
+
+</a>
+
+</div>
+
+</header>
+
+<div class="chat-layout">
+
+<div class="sidebar-card">
+
+<div class="sidebar-title">
+
+<h2>
+
+Quick Questions
+
+</h2>
+
+</div>
+
+<div class="quick-list">
+
+<button class="quick-btn">
+
+🌾 Best crop for my soil?
+
+</button>
+
+<button class="quick-btn">
+
+🍅 Tomato disease solution
+
+</button>
+
+<button class="quick-btn">
+
+💧 Irrigation recommendation
+
+</button>
+
+<button class="quick-btn">
+
+🌦 Weather advice
+
+</button>
+
+<button class="quick-btn">
+
+🧪 Fertilizer recommendation
+
+</button>
+
+<button class="quick-btn">
+
+📈 Market price prediction
+
+</button>
+
+<button class="quick-btn">
+
+🌱 Improve crop yield
+
+</button>
+
+<button class="quick-btn">
+
+🐛 Pest management tips
+
+</button>
+
+</div>
+
+<div class="sidebar-title">
+
+<h2>
+
+AI Features
+
+</h2>
+
+</div>
+
+<div class="feature-list">
+
+<div class="feature-item">
+
+<i class="fa-solid fa-comments"></i>
+
+<span>Natural Conversation</span>
+
+</div>
+
+<div class="feature-item">
+
+<i class="fa-solid fa-microphone"></i>
+
+<span>Voice Input</span>
+
+</div>
+
+<div class="feature-item">
+
+<i class="fa-solid fa-volume-high"></i>
+
+<span>Voice Response</span>
+
+</div>
+
+<div class="feature-item">
+
+<i class="fa-solid fa-image"></i>
+
+<span>Image Analysis</span>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="chat-card">
+
+<div class="chat-header">
+
+<div>
+
+<h2>
+
+AgriVision AI Chat
+
+</h2>
+
+<p>
+
+Online • Agriculture Expert Assistant
+
+</p>
+
+</div>
+
+<div class="chat-status">
+
+<span class="status-dot"></span>
+
+AI Ready
+
+</div>
+
+</div>
+<div
+
+class="chat-messages"
+
+id="chatMessages">
+
+<div class="message ai-message">
+
+<div class="message-avatar">
+
+<i class="fa-solid fa-robot"></i>
+
+</div>
+
+<div class="message-content">
+
+<h4>
+
+AgriVision AI
+
+</h4>
+
+<p>
+
+👋 Welcome! I can help you with crop recommendations, plant diseases, fertilizers, irrigation, weather forecasting, pest control, market prices, and modern farming techniques.
+
+</p>
+
+<span class="message-time">
+
+Just Now
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="chat-tools">
+
+<label
+
+for="imageUpload"
+
+class="tool-btn">
+
+<i class="fa-solid fa-image"></i>
+
+Image
+
+</label>
+
+<input
+
+type="file"
+
+id="imageUpload"
+
+accept="image/*"
+
+hidden>
+
+<button
+
+class="tool-btn"
+
+id="voiceBtn">
+
+<i class="fa-solid fa-microphone"></i>
+
+Voice
+
+</button>
+
+<button
+
+class="tool-btn"
+
+id="speakerBtn">
+
+<i class="fa-solid fa-volume-high"></i>
+
+Speak
+
+</button>
+
+<button
+
+class="tool-btn"
+
+id="clearChatBtn">
+
+<i class="fa-solid fa-trash"></i>
+
+Clear
+
+</button>
+
+<button
+
+class="tool-btn"
+
+id="downloadChatBtn">
+
+<i class="fa-solid fa-download"></i>
+
+Export
+
+</button>
+
+</div>
+
+<div class="chat-input-area">
+
+<textarea
+
+id="userInput"
+
+rows="2"
+
+placeholder="Ask anything about agriculture...">
+
+</textarea>
+
+<button
+
+id="sendBtn"
+
+class="send-btn">
+
+<i class="fa-solid fa-paper-plane"></i>
+
+</button>
+
+</div>
+
+<div
+
+class="typing-box hidden"
+
+id="typingBox">
+
+<div class="typing-avatar">
+
+<i class="fa-solid fa-robot"></i>
+
+</div>
+
+<div class="typing-content">
+
+<span></span>
+
+<span></span>
+
+<span></span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<section class="suggestion-section">
+
+<div class="section-title">
+
+<h2>
+
+Suggested Topics
+
+</h2>
+
+<p>
+
+Popular agriculture questions powered by AI
+
+</p>
+
+</div>
+
+<div class="suggestion-grid">
+
+<div class="suggestion-card">
+
+<i class="fa-solid fa-seedling"></i>
+
+<h3>
+
+Crop Planning
+
+</h3>
+
+<p>
+
+Get the best crop recommendation based on season and soil.
+
+</p>
+
+</div>
+
+<div class="suggestion-card">
+
+<i class="fa-solid fa-bug"></i>
+
+<h3>
+
+Disease Detection
+
+</h3>
+
+<p>
+
+Learn symptoms, prevention, and treatment methods.
+
+</p>
+
+</div>
+
+<div class="suggestion-card">
+
+<i class="fa-solid fa-cloud-sun-rain"></i>
+
+<h3>
+
+Weather Advice
+
+</h3>
+
+<p>
+
+Receive AI-powered farming guidance based on weather.
+
+</p>
+
+</div>
+
+<div class="suggestion-card">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<h3>
+
+Market Intelligence
+
+</h3>
+
+<p>
+
+Check crop prices, demand trends, and selling advice.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+<section class="history-section">
+
+<div class="section-title">
+
+<h2>
+
+Recent Conversations
+
+</h2>
+
+<p>
+
+Your latest AI agriculture discussions
+
+</p>
+
+</div>
+
+<div class="history-list" id="historyList">
+
+<div class="history-item">
+
+<div class="history-icon">
+
+<i class="fa-solid fa-seedling"></i>
+
+</div>
+
+<div class="history-info">
+
+<h4>
+
+Crop Recommendation
+
+</h4>
+
+<p>
+
+Waiting for your first conversation...
+
+</p>
+
+</div>
+
+<span>
+
+Today
+
+</span>
+
+</div>
+
+<div class="history-item">
+
+<div class="history-icon">
+
+<i class="fa-solid fa-cloud-rain"></i>
+
+</div>
+
+<div class="history-info">
+
+<h4>
+
+Weather Advisory
+
+</h4>
+
+<p>
+
+No recent weather consultation.
+
+</p>
+
+</div>
+
+<span>
+
+--</span>
+
+</div>
+
+<div class="history-item">
+
+<div class="history-icon">
+
+<i class="fa-solid fa-leaf"></i>
+
+</div>
+
+<div class="history-info">
+
+<h4>
+
+Fertilizer Guidance
+
+</h4>
+
+<p>
+
+No fertilizer recommendation available.
+
+</p>
+
+</div>
+
+<span>
+
+--</span>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="analytics-section">
+
+<div class="section-title">
+
+<h2>
+
+AI Assistant Statistics
+
+</h2>
+
+<p>
+
+Overview of your AI farming activities
+
+</p>
+
+</div>
+
+<div class="analytics-grid">
+
+<div class="analytics-card">
+
+<i class="fa-solid fa-comments"></i>
+
+<h3 id="totalChats">
+
+0
+
+</h3>
+
+<p>
+
+Total Chats
+
+</p>
+
+</div>
+
+<div class="analytics-card">
+
+<i class="fa-solid fa-circle-question"></i>
+
+<h3 id="totalQuestions">
+
+0
+
+</h3>
+
+<p>
+
+Questions Asked
+
+</p>
+
+</div>
+
+<div class="analytics-card">
+
+<i class="fa-solid fa-image"></i>
+
+<h3 id="imagesAnalyzed">
+
+0
+
+</h3>
+
+<p>
+
+Images Analyzed
+
+</p>
+
+</div>
+
+<div class="analytics-card">
+
+<i class="fa-solid fa-bolt"></i>
+
+<h3 id="aiAccuracy">
+
+99%
+
+</h3>
+
+<p>
+
+AI Accuracy
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="capabilities-section">
+
+<div class="section-title">
+
+<h2>
+
+AI Capabilities
+
+</h2>
+
+<p>
+
+Everything your agriculture assistant can do
+
+</p>
+
+</div>
+
+<div class="capability-grid">
+
+<div class="capability-card">
+
+<i class="fa-solid fa-seedling"></i>
+
+<h3>
+
+Crop Recommendation
+
+</h3>
+
+<p>
+
+Suggest suitable crops using soil, weather and season analysis.
+
+</p>
+
+</div>
+
+<div class="capability-card">
+
+<i class="fa-solid fa-virus"></i>
+
+<h3>
+
+Disease Diagnosis
+
+</h3>
+
+<p>
+
+Identify crop diseases and provide preventive solutions.
+
+</p>
+
+</div>
+
+<div class="capability-card">
+
+<i class="fa-solid fa-flask"></i>
+
+<h3>
+
+Fertilizer Advice
+
+</h3>
+
+<p>
+
+Recommend balanced fertilizers for healthy crop growth.
+
+</p>
+
+</div>
+
+<div class="capability-card">
+
+<i class="fa-solid fa-droplet"></i>
+
+<h3>
+
+Smart Irrigation
+
+</h3>
+
+<p>
+
+Generate water scheduling based on soil moisture and weather.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+<section class="knowledge-section">
+
+<div class="section-title">
+
+<h2>
+
+Knowledge Categories
+
+</h2>
+
+<p>
+
+Explore AI agriculture expertise across multiple domains
+
+</p>
+
+</div>
+
+<div class="knowledge-grid">
+
+<div class="knowledge-card">
+
+<i class="fa-solid fa-wheat-awn"></i>
+
+<h3>
+
+Crop Management
+
+</h3>
+
+<p>
+
+Sowing, harvesting, crop rotation, seed selection and yield improvement strategies.
+
+</p>
+
+</div>
+
+<div class="knowledge-card">
+
+<i class="fa-solid fa-cloud-sun"></i>
+
+<h3>
+
+Climate & Weather
+
+</h3>
+
+<p>
+
+Weather forecasting, seasonal planning and climate-smart farming guidance.
+
+</p>
+
+</div>
+
+<div class="knowledge-card">
+
+<i class="fa-solid fa-chart-column"></i>
+
+<h3>
+
+Market Analysis
+
+</h3>
+
+<p>
+
+Price prediction, demand forecasting and best selling recommendations.
+
+</p>
+
+</div>
+
+<div class="knowledge-card">
+
+<i class="fa-solid fa-leaf"></i>
+
+<h3>
+
+Organic Farming
+
+</h3>
+
+<p>
+
+Natural fertilizers, compost preparation and eco-friendly farming practices.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="feedback-section">
+
+<div class="section-title">
+
+<h2>
+
+AI Conversation Feedback
+
+</h2>
+
+<p>
+
+Help us improve your farming assistant
+
+</p>
+
+</div>
+
+<div class="feedback-card">
+
+<div class="rating-box">
+
+<h3>
+
+Was this conversation helpful?
+
+</h3>
+
+<div class="rating-buttons">
+
+<button class="rating-btn" data-rating="1">
+
+😞
+
+</button>
+
+<button class="rating-btn" data-rating="2">
+
+😐
+
+</button>
+
+<button class="rating-btn" data-rating="3">
+
+🙂
+
+</button>
+
+<button class="rating-btn" data-rating="4">
+
+😊
+
+</button>
+
+<button class="rating-btn" data-rating="5">
+
+🤩
+
+</button>
+
+</div>
+
+</div>
+
+<div class="feedback-input">
+
+<textarea
+
+id="feedbackText"
+
+rows="4"
+
+placeholder="Share your feedback to improve AgriVision AI...">
+
+</textarea>
+
+<button
+
+id="submitFeedback"
+
+class="primary-btn">
+
+<i class="fa-solid fa-paper-plane"></i>
+
+Submit Feedback
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="faq-section">
+
+<div class="section-title">
+
+<h2>
+
+Frequently Asked Questions
+
+</h2>
+
+<p>
+
+Quick answers to common farming questions
+
+</p>
+
+</div>
+
+<div class="faq-list">
+
+<div class="faq-item">
+
+<h3>
+
+<i class="fa-solid fa-circle-question"></i>
+
+How can AI improve crop production?
+
+</h3>
+
+<p>
+
+AI analyzes weather, soil conditions, crop health and historical data to provide accurate farming recommendations.
+
+</p>
+
+</div>
+
+<div class="faq-item">
+
+<h3>
+
+<i class="fa-solid fa-circle-question"></i>
+
+Can I upload crop images?
+
+</h3>
+
+<p>
+
+Yes. You can upload crop or leaf images for disease identification after backend integration.
+
+</p>
+
+</div>
+
+<div class="faq-item">
+
+<h3>
+
+<i class="fa-solid fa-circle-question"></i>
+
+Does AI provide real-time market prices?
+
+</h3>
+
+<p>
+
+Yes. Once connected with the backend and market APIs, AgriVision AI will provide live mandi prices and predictions.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+<footer class="page-footer">
+
+<div class="footer-content">
+
+<p>
+
+© 2026 AgriVision AI • Agriculture Assistant
+
+</p>
+
+<p>
+
+AI Powered Farming • Smart Guidance • Better Decisions 🌱🤖
+
+</p>
+
+</div>
+
+</footer>
+
+</div>
+
+<div
+
+id="toast"
+
+class="toast hidden">
+
+<i class="fa-solid fa-circle-check"></i>
+
+<span id="toastMessage">
+
+Success
+
+</span>
+
+</div>
+
+<div
+
+id="pageLoader"
+
+class="page-loader">
+
+<div class="loader">
+
+<div class="loader-circle"></div>
+
+<h2>
+
+Loading AI Assistant...
+
+</h2>
+
+<p>
+
+Preparing Smart Agriculture Knowledge Base
+
+</p>
+
+</div>
+
+</div>
+
+<button
+
+id="scrollTopBtn"
+
+class="scroll-top">
+
+<i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+<script src="js/chatbot.js"></script>
+
+</body>
+
+</html>

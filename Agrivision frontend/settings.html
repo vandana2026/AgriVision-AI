@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+
+content="width=device-width, initial-scale=1.0">
+
+<title>
+
+AgriVision AI | Settings
+
+</title>
+
+<link rel="stylesheet"
+
+href="css/settings.css">
+
+<link rel="preconnect"
+
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+
+href="https://fonts.gstatic.com"
+
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+
+rel="stylesheet">
+
+<link rel="stylesheet"
+
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<link rel="stylesheet"
+
+href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+<link rel="stylesheet"
+
+href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+</head>
+
+<body>
+
+<div class="settings-page">
+
+<header class="settings-header">
+
+<div class="header-left">
+
+<h1>
+
+<i class="fa-solid fa-gear"></i>
+
+Settings
+
+</h1>
+
+<p>
+
+Manage your AgriVision AI preferences,
+
+notifications, privacy, appearance and
+
+application settings.
+
+</p>
+
+</div>
+
+<a href="dashboard.html"
+
+class="back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back to Dashboard
+
+</a>
+
+</header>
+
+<div class="settings-layout">
+
+<aside class="settings-sidebar">
+
+<div class="profile-card">
+
+<div class="profile-image">
+
+<img
+
+src="images/profile.png"
+
+alt="Profile">
+
+</div>
+
+<h2>
+
+Farmer Name
+
+</h2>
+
+<p>
+
+Premium Member
+
+</p>
+
+<div class="member-badge">
+
+<i class="fa-solid fa-crown"></i>
+
+Verified User
+
+</div>
+
+</div>
+
+<div class="menu-card">
+
+<h3>
+
+Settings Menu
+
+</h3>
+
+<button class="menu-btn active">
+
+<i class="fa-solid fa-sliders"></i>
+
+General
+
+</button>
+
+<button class="menu-btn">
+
+<i class="fa-solid fa-bell"></i>
+
+Notifications
+
+</button>
+
+<button class="menu-btn">
+
+<i class="fa-solid fa-user-shield"></i>
+
+Privacy
+
+</button>
+
+<button class="menu-btn">
+
+<i class="fa-solid fa-lock"></i>
+
+Security
+
+</button>
+
+<button class="menu-btn">
+
+<i class="fa-solid fa-palette"></i>
+
+Appearance
+
+</button>
+
+<button class="menu-btn">
+
+<i class="fa-solid fa-database"></i>
+
+Data
+
+</button>
+
+<button class="menu-btn">
+
+<i class="fa-solid fa-circle-info"></i>
+
+About
+
+</button>
+
+</div>
+
+</aside>
+
+<main class="settings-content">
+    <section class="content-card">
+
+<div class="card-header">
+
+<h2>
+
+<i class="fa-solid fa-sliders"></i>
+
+General Settings
+
+</h2>
+
+<p>
+
+Configure your basic application preferences.
+
+</p>
+
+</div>
+
+<div class="settings-grid">
+
+<div class="setting-item">
+
+<div>
+
+<h3>
+
+Language
+
+</h3>
+
+<p>
+
+Choose your preferred language.
+
+</p>
+
+</div>
+
+<select id="language">
+
+<option selected>English</option>
+
+<option>Hindi</option>
+
+<option>Marathi</option>
+
+<option>Gujarati</option>
+
+<option>Punjabi</option>
+
+</select>
+
+</div>
+
+<div class="setting-item">
+
+<div>
+
+<h3>
+
+Region
+
+</h3>
+
+<p>
+
+Select your farming region.
+
+</p>
+
+</div>
+
+<select id="region">
+
+<option selected>India</option>
+
+<option>USA</option>
+
+<option>Canada</option>
+
+<option>Australia</option>
+
+</select>
+
+</div>
+
+<div class="setting-item">
+
+<div>
+
+<h3>
+
+Temperature Unit
+
+</h3>
+
+<p>
+
+Weather display preference.
+
+</p>
+
+</div>
+
+<select id="temperatureUnit">
+
+<option selected>Celsius (°C)</option>
+
+<option>Fahrenheit (°F)</option>
+
+</select>
+
+</div>
+
+<div class="setting-item">
+
+<div>
+
+<h3>
+
+Area Unit
+
+</h3>
+
+<p>
+
+Farm size measurement.
+
+</p>
+
+</div>
+
+<select id="areaUnit">
+
+<option selected>Acre</option>
+
+<option>Hectare</option>
+
+</select>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="content-card">
+
+<div class="card-header">
+
+<h2>
+
+<i class="fa-solid fa-bell"></i>
+
+Notification Settings
+
+</h2>
+
+<p>
+
+Manage alerts and reminders.
+
+</p>
+
+</div>
+
+<div class="toggle-list">
+
+<div class="toggle-item">
+
+<div>
+
+<h3>
+
+Weather Alerts
+
+</h3>
+
+<p>
+
+Receive severe weather updates.
+
+</p>
+
+</div>
+
+<label class="switch">
+
+<input
+
+type="checkbox"
+
+id="weatherAlert"
+
+checked>
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="toggle-item">
+
+<div>
+
+<h3>
+
+Market Price Alerts
+
+</h3>
+
+<p>
+
+Notify when crop prices change.
+
+</p>
+
+</div>
+
+<label class="switch">
+
+<input
+
+type="checkbox"
+
+id="marketAlert"
+
+checked>
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="toggle-item">
+
+<div>
+
+<h3>
+
+Disease Detection Alerts
+
+</h3>
+
+<p>
+
+Receive AI disease notifications.
+
+</p>
+
+</div>
+
+<label class="switch">
+
+<input
+
+type="checkbox"
+
+id="diseaseAlert"
+
+checked>
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="toggle-item">
+
+<div>
+
+<h3>
+
+Irrigation Reminder
+
+</h3>
+
+<p>
+
+Daily irrigation reminders.
+
+</p>
+
+</div>
+
+<label class="switch">
+
+<input
+
+type="checkbox"
+
+id="irrigationReminder">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+</div>
+
+</section>
+<section class="content-card">
+
+<div class="card-header">
+
+<h2>
+
+<i class="fa-solid fa-user-shield"></i>
+
+Privacy Settings
+
+</h2>
+
+<p>
+
+Manage your privacy and account visibility.
+
+</p>
+
+</div>
+
+<div class="toggle-list">
+
+<div class="toggle-item">
+
+<div>
+
+<h3>
+
+Public Profile
+
+</h3>
+
+<p>
+
+Allow other users to view your farming profile.
+
+</p>
+
+</div>
+
+<label class="switch">
+
+<input
+
+type="checkbox"
+
+id="publicProfile">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="toggle-item">
+
+<div>
+
+<h3>
+
+Location Access
+
+</h3>
+
+<p>
+
+Allow GPS location for weather and crop recommendations.
+
+</p>
+
+</div>
+
+<label class="switch">
+
+<input
+
+type="checkbox"
+
+id="locationAccess"
+
+checked>
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="toggle-item">
+
+<div>
+
+<h3>
+
+Analytics Sharing
+
+</h3>
+
+<p>
+
+Help improve AgriVision AI by sharing anonymous usage data.
+
+</p>
+
+</div>
+
+<label class="switch">
+
+<input
+
+type="checkbox"
+
+id="analyticsSharing"
+
+checked>
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="toggle-item">
+
+<div>
+
+<h3>
+
+Personalized AI Suggestions
+
+</h3>
+
+<p>
+
+Receive recommendations based on your farming history.
+
+</p>
+
+</div>
+
+<label class="switch">
+
+<input
+
+type="checkbox"
+
+id="aiSuggestions"
+
+checked>
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="content-card">
+
+<div class="card-header">
+
+<h2>
+
+<i class="fa-solid fa-lock"></i>
+
+Security Settings
+
+</h2>
+
+<p>
+
+Protect your AgriVision AI account.
+
+</p>
+
+</div>
+
+<div class="settings-grid">
+
+<div class="setting-item">
+
+<div>
+
+<h3>
+
+Current Password
+
+</h3>
+
+<p>
+
+Verify your existing password.
+
+</p>
+
+</div>
+
+<input
+
+type="password"
+
+id="currentPassword"
+
+placeholder="Current Password">
+
+</div>
+
+<div class="setting-item">
+
+<div>
+
+<h3>
+
+New Password
+
+</h3>
+
+<p>
+
+Choose a strong password.
+
+</p>
+
+</div>
+
+<input
+
+type="password"
+
+id="newPassword"
+
+placeholder="New Password">
+
+</div>
+
+<div class="setting-item">
+
+<div>
+
+<h3>
+
+Confirm Password
+
+</h3>
+
+<p>
+
+Re-enter your new password.
+
+</p>
+
+</div>
+
+<input
+
+type="password"
+
+id="confirmPassword"
+
+placeholder="Confirm Password">
+
+</div>
+
+<div class="setting-item">
+
+<div>
+
+<h3>
+
+Two-Factor Authentication
+
+</h3>
+
+<p>
+
+Add an extra security layer.
+
+</p>
+
+</div>
+
+<label class="switch">
+
+<input
+
+type="checkbox"
+
+id="twoFactor"
+
+checked>
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+</div>
+
+</section>
+<section class="content-card">
+
+<div class="card-header">
+
+<h2>
+
+<i class="fa-solid fa-palette"></i>
+
+Appearance
+
+</h2>
+
+<p>
+
+Customize the application's look and feel.
+
+</p>
+
+</div>
+
+<div class="settings-grid">
+
+<div class="setting-item">
+
+<div>
+
+<h3>
+
+Theme
+
+</h3>
+
+<p>
+
+Choose your preferred interface.
+
+</p>
+
+</div>
+
+<select id="theme">
+
+<option selected>Light</option>
+
+<option>Dark</option>
+
+<option>System Default</option>
+
+</select>
+
+</div>
+
+<div class="setting-item">
+
+<div>
+
+<h3>
+
+Font Size
+
+</h3>
+
+<p>
+
+Adjust text readability.
+
+</p>
+
+</div>
+
+<select id="fontSize">
+
+<option>Small</option>
+
+<option selected>Medium</option>
+
+<option>Large</option>
+
+</select>
+
+</div>
+
+<div class="setting-item">
+
+<div>
+
+<h3>
+
+Dashboard Animation
+
+</h3>
+
+<p>
+
+Enable smooth UI animations.
+
+</p>
+
+</div>
+
+<label class="switch">
+
+<input
+
+type="checkbox"
+
+id="animation"
+
+checked>
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="setting-item">
+
+<div>
+
+<h3>
+
+Compact Mode
+
+</h3>
+
+<p>
+
+Reduce spacing for more content.
+
+</p>
+
+</div>
+
+<label class="switch">
+
+<input
+
+type="checkbox"
+
+id="compactMode">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="content-card">
+
+<div class="card-header">
+
+<h2>
+
+<i class="fa-solid fa-database"></i>
+
+Data Management
+
+</h2>
+
+<p>
+
+Backup, restore and manage application data.
+
+</p>
+
+</div>
+
+<div class="action-grid">
+
+<button
+
+id="backupData"
+
+class="action-btn">
+
+<i class="fa-solid fa-cloud-arrow-up"></i>
+
+Backup Data
+
+</button>
+
+<button
+
+id="restoreData"
+
+class="action-btn">
+
+<i class="fa-solid fa-cloud-arrow-down"></i>
+
+Restore Data
+
+</button>
+
+<button
+
+id="downloadReport"
+
+class="action-btn">
+
+<i class="fa-solid fa-file-arrow-down"></i>
+
+Download Report
+
+</button>
+
+<button
+
+id="clearCache"
+
+class="action-btn danger">
+
+<i class="fa-solid fa-trash"></i>
+
+Clear Cache
+
+</button>
+
+</div>
+
+</section>
+
+<section class="content-card">
+
+<div class="card-header">
+
+<h2>
+
+<i class="fa-solid fa-circle-info"></i>
+
+About AgriVision AI
+
+</h2>
+
+<p>
+
+Application information and current version.
+
+</p>
+
+</div>
+
+<div class="about-grid">
+
+<div class="about-item">
+
+<h4>
+
+Application
+
+</h4>
+
+<p>
+
+AgriVision AI Smart Agriculture System
+
+</p>
+
+</div>
+
+<div class="about-item">
+
+<h4>
+
+Version
+
+</h4>
+
+<p>
+
+1.0.0
+
+</p>
+
+</div>
+
+<div class="about-item">
+
+<h4>
+
+Frontend
+
+</h4>
+
+<p>
+
+HTML5 • CSS3 • JavaScript
+
+</p>
+
+</div>
+
+<div class="about-item">
+
+<h4>
+
+Backend
+
+</h4>
+
+<p>
+
+FastAPI / Flask Ready
+
+</p>
+
+</div>
+
+<div class="about-item">
+
+<h4>
+
+AI Services
+
+</h4>
+
+<p>
+
+Disease Detection, Market Intelligence, Chatbot & Crop Recommendation
+
+</p>
+
+</div>
+
+<div class="about-item">
+
+<h4>
+
+Developer
+
+</h4>
+
+<p>
+
+AgriVision AI Team
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+<section class="action-section">
+
+<div class="action-buttons">
+
+<button
+
+id="saveSettings"
+
+class="primary-btn">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Settings
+
+</button>
+
+<button
+
+id="resetSettings"
+
+class="secondary-btn">
+
+<i class="fa-solid fa-rotate-left"></i>
+
+Reset
+
+</button>
+
+<button
+
+id="exportSettings"
+
+class="secondary-btn">
+
+<i class="fa-solid fa-file-export"></i>
+
+Export Settings
+
+</button>
+
+<button
+
+id="importSettings"
+
+class="secondary-btn">
+
+<i class="fa-solid fa-file-import"></i>
+
+Import Settings
+
+</button>
+
+<input
+
+type="file"
+
+id="importFile"
+
+accept=".json"
+
+hidden>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<footer class="settings-footer">
+
+<div class="footer-content">
+
+<p>
+
+© 2026 AgriVision AI • Smart Agriculture Platform
+
+</p>
+
+<p>
+
+AI Powered • Secure • Cloud Ready • FastAPI Integration Ready
+
+</p>
+
+</div>
+
+</footer>
+
+</div>
+
+<div
+
+id="toast"
+
+class="toast hidden">
+
+<i class="fa-solid fa-circle-check"></i>
+
+<span id="toastMessage">
+
+Success
+
+</span>
+
+</div>
+
+<div
+
+id="pageLoader"
+
+class="page-loader">
+
+<div class="loader">
+
+<div class="loader-circle"></div>
+
+<h2>
+
+Loading Settings...
+
+</h2>
+
+<p>
+
+Preparing your preferences
+
+</p>
+
+</div>
+
+</div>
+
+<button
+
+id="scrollTopBtn"
+
+class="scroll-top">
+
+<i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+
+AOS.init({
+
+duration:800,
+
+once:true
+
+});
+
+</script>
+
+<script src="js/settings.js"></script>
+
+</body>
+
+</html>
