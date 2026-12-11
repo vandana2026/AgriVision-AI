@@ -1,3 +1,9 @@
+![Uploading agri.png…]()
+
+
+
+
+
 # 🌱 AgriVision AI
 ### AI-Powered Smart Agriculture & Plant Disease Detection
 
