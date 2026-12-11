@@ -1,4 +1,5 @@
-![Uploading agri.png…]()
+<img width="1024" height="1536" alt="agri" src="https://github.com/user-attachments/assets/a3ff82f5-0489-4cbc-988a-35974eb28f23" />
+
 
 
 
